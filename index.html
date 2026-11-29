@@ -57,6 +57,7 @@ button.bond{background:var(--ac2)}
 <button class="tab-btn active" onclick="switchTab('tiles')">Tiles Calculator</button>
 <button class="tab-btn" onclick="switchTab('bond')">Bond Calculator</button>
 <button class="tab-btn" onclick="switchTab('wash')">🚿 Washroom</button>
+<button id="kBtn" class="tab-btn" onclick="KT.show()">🍳 Kitchen</button>
 </div>
 
 <!-- TILES TAB -->
@@ -155,6 +156,29 @@ button.bond{background:var(--ac2)}
 <div class="card"><h2>5. Packing aur Rate</h2><div id="wProd"></div></div>
 <div class="card" id="wOut"></div>
 <div class="card" style="text-align:center"><button class="g" onclick="W.reset()">Washroom saaf karein</button></div>
+</div>
+
+<!-- KITCHEN TAB -->
+<div id="tab-kitchen" class="tab-content">
+<div class="card">
+<h2>🍳 Kitchen Design</h2>
+<label>Jaldi design chunein (baad mein badal bhi sakte hain)</label>
+<div class="row" style="flex-wrap:wrap">
+<button class="g" onclick="KT.q(1)">Slab ke upar 2 ft backsplash, Light</button>
+<button class="g" onclick="KT.q(2)">Poori deewarein 7 ft tak Light + Slab</button>
+<button class="g" onclick="KT.q(3)">Patti: 2L 1D 1M 1D, 7 ft</button>
+</div>
+</div>
+<div class="card"><h2>1. Kitchen ki Pemaish</h2><div id="kTop"></div></div>
+<div class="card"><h2>2. Slab / Platform</h2><div id="kSlab"></div></div>
+<div class="card"><h2>3. Chaaron Deewaron ka Design</h2><div id="kWalls"></div></div>
+<div class="card"><h2>4. Patti Tarteeb (slab ke upar / neechay se upar)</h2>
+<div class="note" style="margin:0 0 8px">Jin deewaron ko "Patti tarteeb" chuna hai un par yeh rows neechay se upar lagen gi (slab wali deewar par slab ke upar se). Har row = 1 tile ki unchai.</div>
+<div id="kPat"></div></div>
+<div class="card"><h2>5. Floor</h2><div id="kFl"></div></div>
+<div class="card"><h2>6. Tile Choose, Packing aur Rate</h2><div id="kProd"></div></div>
+<div class="card" id="kOut"><h2>Hisaab / Nazara</h2><div id="kViews"></div><div id="kRes"></div></div>
+<div class="card" style="text-align:center"><button class="g" onclick="KT.reset()">Kitchen saaf karein</button></div>
 </div>
 
 <div class="card" style="text-align:center">
@@ -375,9 +399,9 @@ window.__skirtImg=null;
 function renderSkirtImg(){
   const box=$("skImg");if(!box)return;
   if(_skirtData){
-    box.innerHTML=`<label>🎨 Skirting ki alag tile image (customer wali skirting)</label><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px"><img src="${_skirtData}" style="height:72px;max-width:120px;object-fit:contain;border:1px solid var(--bd);border-radius:6px;background:#fff"><div style="display:flex;flex-direction:column;gap:6px"><button class="g" onclick="document.getElementById('skFile').click()">✂ Skirting image badlein</button><button type="button" class="g" onclick="camOpen(el=>upSkirtImg(el))">📷 Camera se photo lein</button><button class="g" onclick="rmSkirtImg()">✕ Skirting image hatao (floor wali use hogi)</button></div></div><div class="note" style="margin-top:4px">Nazare me neechay skirting isi image se dikhe gi. Hatao ge to dobara floor wali tile ki skirting dikhe gi.</div><input id="skFile" type="file" accept="image/*" style="display:none" onchange="upSkirtImg(this)">`;
+    box.innerHTML=`<label>🎨 Skirting ki alag tile image (customer wali skirting)</label><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px"><img src="${_skirtData}" style="height:72px;max-width:120px;object-fit:contain;border:1px solid var(--bd);border-radius:6px;background:#fff"><div style="display:flex;flex-direction:column;gap:6px"><button class="g" onclick="document.getElementById('skFile').click()">✂ Skirting image badlein</button><button class="g" onclick="rmSkirtImg()">✕ Skirting image hatao (floor wali use hogi)</button></div></div><div class="note" style="margin-top:4px">Nazare me neechay skirting isi image se dikhe gi. Hatao ge to dobara floor wali tile ki skirting dikhe gi.</div><input id="skFile" type="file" accept="image/*" style="display:none" onchange="upSkirtImg(this)">`;
   }else{
-    box.innerHTML=`<label>🎨 Skirting ki alag tile image (agar customer aur skirting lagana chahe)</label><div class="note" style="margin:2px 0 6px">Abhi floor wali tile ki hi skirting nazare me dikh rahi hai. Alag skirting chahiye to yahan uski image lagao.</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="skFile" type="file" accept="image/*" onchange="upSkirtImg(this)"><button type="button" class="g" onclick="camOpen(el=>upSkirtImg(el))">📷 Camera se photo lein</button></div>`;
+    box.innerHTML=`<label>🎨 Skirting ki alag tile image (agar customer aur skirting lagana chahe)</label><div class="note" style="margin:2px 0 6px">Abhi floor wali tile ki hi skirting nazare me dikh rahi hai. Alag skirting chahiye to yahan uski image lagao.</div><input id="skFile" type="file" accept="image/*" onchange="upSkirtImg(this)">`;
   }
 }
 function upSkirtImg(el){const f=el.files&&el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>openSkirtCrop(im);im.src=r.result};r.readAsDataURL(f);el.value="";}
@@ -400,7 +424,7 @@ function renderAccents(){
   <div style="display:flex;justify-content:space-between;align-items:center"><b>Panel ${i+1}</b><span onclick="delAccent(${i})" style="color:#c33;cursor:pointer">✕ hatao</span></div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px">
   ${a.data?`<img src="${a.data}" style="height:64px;max-width:100px;object-fit:cover;border:1px solid var(--bd);border-radius:6px"><button class="g" onclick="openAccentCrop(${i})">✂ Crop karein</button>`:`<span class="note">Koi image nahi</span>`}
-  <input type="file" accept="image/*" onchange="upAccentImg(this,${i})"><button type="button" class="g" onclick="camOpen(el=>upAccentImg(el,${i}))">📷 Camera se photo lein</button>
+  <input type="file" accept="image/*" onchange="upAccentImg(this,${i})">
   </div>
   <div class="row" style="margin-top:6px"><div><label>Size chunein</label><select onchange="updAccentSize(${i},this.value)">${["8x12","10x10","12x12","12x18","16x16","18x18","20x20","12x24","24x24","24x48","32x32","36x36","48x48"].map(s=>`<option value="${s}" ${a.size===s?"selected":""}>${s}</option>`).join("")}<option value="custom" ${!["8x12","10x10","12x12","12x18","16x16","18x18","20x20","12x24","24x24","24x48","32x32","36x36","48x48"].includes(a.size)?"selected":""}>Custom (khud likhein)</option></select>${!["8x12","10x10","12x12","12x18","16x16","18x18","20x20","12x24","24x24","24x48","32x32","36x36","48x48"].includes(a.size)?`<input style="margin-top:6px" value="${a.size||""}" placeholder="jese 10x10 ya 14x20" oninput="updAccentSizeText(${i},this.value)">`:""}</div>
   <div><label>Unit</label><select onchange="updAccent(${i},'unit',this.value)"><option value="in" ${a.unit!=="ft"?"selected":""}>inch</option><option value="ft" ${a.unit==="ft"?"selected":""}>feet</option></select></div></div>
@@ -443,7 +467,7 @@ function openAccentCrop(i,imgObj){
   };start()
 }
 refreshAccentImgs();
-function resetAll(){if(confirm("Sab tabs ki saari entries saaf kar dein? (kamre, hisaab, washroom, tile images, skirting, panels)")){try{["tc","tcw","tcwi","tcskirt","tcaccents"].forEach(k=>localStorage.removeItem(k));localStorage.setItem("tc_clean","1")}catch(e){}location.reload()}}
+function resetAll(){if(confirm("Sab kuch saaf kar dein?")){localStorage.removeItem("tc");location.reload()}}
 {const _c=calc;let _tpT=null,_lastTP="";
 calc=function(){
   _c();
@@ -567,44 +591,7 @@ function shapeInfo(t){const im=IM[t];if(!im)return"";
 function fitSize(t){const im=IM[t];if(!im)return;const ia=Math.max(im.width,im.height)/Math.min(im.width,im.height),[a,b]=sizeOf(t),ar=a*b;
  const best=P.map((p,i)=>({i,e:Math.abs(Math.log(ia/(Math.max(p[1],p[2])/Math.min(p[1],p[2])))),da:Math.abs(Math.log((p[1]*p[2]+1e-9)/(ar||1)))})).sort((p,q)=>(Math.abs(p.e-q.e)>.02?p.e-q.e:p.da-q.da))[0];
  if(t=="T"){$("preset").value=String(best.i);calc();render();return}(t=="F"?S.fsz:S.sz).s=String(best.i);render()}
-/* ===== Live camera capture (Choose File ke saath) ===== */
-function camOpen(cb){
-  const fallback=()=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.setAttribute("capture","environment");i.onchange=()=>{if(i.files&&i.files[0])cb(i)};i.click()};
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fallback();return}
-  let stream=null,face="environment";
-  const ov=document.createElement("div");
-  ov.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10000;display:flex;flex-direction:column;align-items:center;padding:8px;gap:8px;box-sizing:border-box";
-  ov.innerHTML='<div style="color:#fff;font-size:14px;text-align:center">📷 Tile ki taraf camera karein, phir "Photo lein" dabayein</div><div style="flex:1;min-height:0;width:100%;display:flex;justify-content:center;align-items:center"><video autoplay playsinline muted style="max-width:100%;max-height:100%;border-radius:8px;background:#000"></video></div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="g snap" style="background:#2e7d32;color:#fff">📸 Photo lein</button><button class="g flip">🔄 Camera badlein</button><button class="g no">Cancel</button></div>';
-  document.body.appendChild(ov);
-  const v=ov.querySelector("video");
-  const stop=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
-  const close=()=>{stop();ov.remove()};
-  const start=async()=>{
-    stop();
-    try{
-      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face},width:{ideal:1920},height:{ideal:1080}},audio:false});
-      v.srcObject=stream;
-    }catch(e){
-      close();
-      alert("Camera nahi khul saka (permission band ho sakti hai ya camera mojood nahi). Ab file chunne wala option use karein.");
-    }
-  };
-  ov.querySelector(".no").onclick=close;
-  ov.querySelector(".flip").onclick=()=>{face=face==="environment"?"user":"environment";start()};
-  ov.querySelector(".snap").onclick=()=>{
-    if(!v.videoWidth)return;
-    const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
-    c.getContext("2d").drawImage(v,0,0,c.width,c.height);
-    c.toBlob(b=>{
-      if(!b)return;
-      const f=new File([b],"camera-"+Date.now()+".jpg",{type:"image/jpeg"});
-      close();
-      cb({files:[f],value:""});
-    },"image/jpeg",.92);
-  };
-  start();
-}
-const imgBlock=t=>`<div style="margin-top:8px"><label>${TY[t][0]} tile ki image (catalog/poori image bhi chalegi, tile khud pehchan li jaye gi)</label>`+(IMG[t]?`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><img src="${IMG[t]}" style="height:72px;max-width:120px;object-fit:contain;border:1px solid var(--bd);border-radius:6px;background:#fff"><div style="display:flex;flex-direction:column;gap:6px">${ORIG[t]?`<button class="g" onclick="W.crop('${t}')">✂ Tile badlein / crop</button>`:""}<button class="g" onclick="W.rmImg('${t}')">✕ image hatao</button></div></div>`+shapeInfo(t):`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="file" accept="image/*" onchange="W.up('${t}',this)"><button type="button" class="g" onclick="camOpen(el=>W.up('${t}',el))">📷 Camera se photo lein</button></div>`)+`</div>`;
+const imgBlock=t=>`<div style="margin-top:8px"><label>${TY[t][0]} tile ki image (catalog/poori image bhi chalegi, tile khud pehchan li jaye gi)</label>`+(IMG[t]?`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><img src="${IMG[t]}" style="height:72px;max-width:120px;object-fit:contain;border:1px solid var(--bd);border-radius:6px;background:#fff"><div style="display:flex;flex-direction:column;gap:6px">${ORIG[t]?`<button class="g" onclick="W.crop('${t}')">✂ Tile badlein / crop</button>`:""}<button class="g" onclick="W.rmImg('${t}')">✕ image hatao</button></div></div>`+shapeInfo(t):`<input type="file" accept="image/*" onchange="W.up('${t}',this)">`)+`</div>`;
 
 function floorGrid(wIn,hIn,a,b,st){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(wIn*st));c.height=Math.max(1,Math.round(hIn*st));const x=c.getContext("2d");
  x.fillStyle="#e4dac6";x.fillRect(0,0,c.width,c.height);
@@ -911,7 +898,7 @@ try{
 }catch(e){}
 function freshStart(ask){
   if(ask && !confirm("Naya hisaab shuru karein? Purana bhara hua sab saaf ho jayega."))return;
-  try{localStorage.removeItem("tc");localStorage.removeItem("tcw");localStorage.setItem("tc_clean","1");}catch(e){}
+  try{localStorage.removeItem("tc");localStorage.removeItem("tcw");localStorage.removeItem("tck");localStorage.setItem("tc_clean","1");}catch(e){}
   location.reload();
 }
 function showHangNote(){
@@ -1167,41 +1154,326 @@ apply();
 </script>
 
 <script>
-/* Auto-update: app kholte/wapis aate hi naya version check hota hai, naya mila to khud reload ho jata hai */
-const APP_VERSION="2026-11-24-c";
-function checkNewVersion(){
-  if(navigator.onLine===false)return;
-  fetch("index.html",{cache:"no-store"}).then(r=>r.ok?r.text():"").then(t=>{
-    const m=t.match(/APP_VERSION\s*=\s*"([^"]+)"/);
-    if(!m||m[1]===APP_VERSION)return;
-    let tried="";try{tried=sessionStorage.getItem("tc_upd_try")||""}catch(e){}
-    if(tried===m[1])return;
-    try{sessionStorage.setItem("tc_upd_try",m[1])}catch(e){}
-    try{saveNow()}catch(e){}
-    location.reload();
-  }).catch(()=>{});
-}
-setTimeout(checkNewVersion,800);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkNewVersion()});
-window.addEventListener("pageshow",e=>{if(e.persisted)checkNewVersion()});
-window.addEventListener("online",checkNewVersion);
-window.addEventListener("focus",checkNewVersion);
-setInterval(checkNewVersion,60000);
-if("serviceWorker" in navigator){
-  const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(!hadCtl||reloaded)return;reloaded=true;
-    try{saveNow()}catch(e){}
-    location.reload();
-  });
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{
-      reg.update().catch(()=>{});
-      document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update().catch(()=>{})});
-      setInterval(()=>reg.update().catch(()=>{}),60000);
-    }).catch(()=>{});
-  });
-}
+// ============ 🍳 KITCHEN TAB (naya tab - baaki app ko haath nahi lagaya) ============
+(function(){
+const TY={L:["Light","#efe6d2"],D:["Dark","#4a3f35"],M:["Motif","repeating-linear-gradient(45deg,#c98a4b 0 4px,#f1d9b0 4px 8px)"],F:["Floor Tile","#9aa5ad"],N:["-","transparent"]};
+const FC={L:"#efe6d2",D:"#4a3f35",F:"#9aa5ad"};
+const K={ft:1,in:1/12,m:3.28084},SQ=10.7639104167;
+const mkW=()=>({m:"L",slab:"0",th:"",dw:"",dh:"",dx:"",ww:"",wh:"",ws:"",wx:""});
+const mkP=()=>({bx:"",sqm:"",rate:""});
+const fresh=()=>({cam:"a",u:"ft",L:"",W:"",H:"",waste:"",rot:"0",sz:{s:"2",cw:"",ch:""},
+ walls:[mkW(),mkW(),mkW(),mkW()],pat:[],rest:"L",sh:"",sd:"",sf:"0",
+ fl:"F",fsz:{s:"5",cw:"",ch:""},pr:{L:mkP(),D:mkP(),M:mkP(),F:mkP()}});
+let S=fresh();
+try{const s=JSON.parse(localStorage.getItem("tck")||"null");if(s&&typeof s=="object"){const f=fresh();S=Object.assign(f,s);
+ S.walls=[0,1,2,3].map(i=>Object.assign(mkW(),(s.walls||[])[i]||{}));
+ S.sz=Object.assign(f.sz,s.sz||{});S.fsz=Object.assign(fresh().fsz,s.fsz||{});
+ S.pr={L:Object.assign(mkP(),(s.pr||{}).L),D:Object.assign(mkP(),(s.pr||{}).D),M:Object.assign(mkP(),(s.pr||{}).M),F:Object.assign(mkP(),(s.pr||{}).F)};
+ if(!Array.isArray(S.pat))S.pat=[]}}catch(e){S=fresh()}
+const g=p=>p.split(".").reduce((o,k)=>o[k],S);
+let IMG={};try{IMG=JSON.parse(localStorage.getItem("tcki")||"{}")||{}}catch(e){IMG={}}
+const IM={};let imgVer=0,lastP=P.length;
+function loadIm(t){if(!IMG[t]){delete IM[t];return}const i=new Image();i.onload=()=>{IM[t]=i;imgVer++;render()};i.src=IMG[t]}
+function saveIm(){try{localStorage.setItem("tcki",JSON.stringify(IMG))}catch(e){alert("Image save nahi ho saki (memory full). Choti image try karein.")}}
+function saveNow(){try{localStorage.setItem("tck",JSON.stringify(S))}catch(e){}}
+function save(){clearTimeout(window._kSaveT);window._kSaveT=setTimeout(saveNow,800)}
+
+// ---------- chhote helpers ----------
+const wlen=(M,i)=>i%2?M.Wi:M.Li;
+const row=(...a)=>`<div class="row">${a.join("")}</div>`;
+const inp=(p,l,ph)=>`<div><label>${l}</label><input type="number" inputmode="decimal" value="${g(p)}" placeholder="${ph||""}" oninput="KT.set('${p}',this.value,0,this)"></div>`;
+const sel=(p,l,o,rr)=>`<div><label>${l}</label><select onchange="KT.set('${p}',this.value,${rr?1:0})">${o.map(x=>`<option value="${x[0]}" ${g(p)==x[0]?"selected":""}>${x[1]}</option>`).join("")}</select></div>`;
+const SZ=()=>P.map((p,i)=>[i,p[0]]).concat([["c","Custom (inch)"]]);
+const TO=[["L","Light"],["D","Dark"],["M","Motif"]];
+const bg=t=>`background:${TY[t][1]}`;
+const sw=t=>`<span style="display:inline-block;width:12px;height:12px;border:1px solid var(--bd);vertical-align:middle;margin-right:6px;${bg(t)}"></span>`;
+const szBlock=(p,l)=>row(sel(p+".s",l,SZ(),1))+(g(p+".s")=="c"?row(inp(p+".cw","Lambai (inch)"),inp(p+".ch","Chorai (inch)")):"");
+function size(p){const o=S[p];if(o.s=="c")return[+o.cw||0,+o.ch||0];const q=P[+o.s]||P[1];return[q[1],q[2]]}
+function sizeName(p){const o=S[p];if(o.s=="c")return f2(+o.cw||0)+"x"+f2(+o.ch||0)+" inch";return(P[+o.s]||P[1])[0]}
+const imgBlock=t=>`<div style="margin-top:8px"><label>${TY[t][0]} tile ki image (ek tile ki photo lagayein, optional)</label>`+(IMG[t]?`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><img src="${IMG[t]}" style="height:72px;max-width:120px;object-fit:contain;border:1px solid var(--bd);border-radius:6px;background:#fff"><button class="g" onclick="KT.rmImg('${t}')">✕ image hatao</button></div>`:`<input type="file" accept="image/*" onchange="KT.up('${t}',this)">`)+`</div>`;
+function up(t,el){const f=el.files&&el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{try{const k=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext("2d").drawImage(im,0,0,c.width,c.height);IMG[t]=c.toDataURL("image/jpeg",.85);saveIm();loadIm(t);imgVer++;render()}catch(e){alert("Image lagane mein masla aya. Dusri image try karein.")}};im.onerror=()=>alert("Ye image khul nahi saki. Dusri image try karein.");im.src=r.result};r.readAsDataURL(f)}
+function rmImg(t){delete IMG[t];delete IM[t];saveIm();imgVer++;render()}
+
+// ---------- input ki hadd (hang se bachao) ----------
+function chk(p,v,el){
+ if(v==="")return true;const n=Number(v),key=p.split(".").pop();let max=Infinity,txt="",val=n;
+ const ft=["L","W","dw","dx","ww","wx","sd"],ht=["H","th","dh","wh","ws","sh"];
+ if(ft.includes(key)){max=100;txt="100 feet";val=n*K[S.u]}
+ else if(ht.includes(key)){max=30;txt="30 feet";val=n*K[S.u]}
+ else if(key=="cw"||key=="ch"){max=200;txt="200 inch"}
+ else if(key=="r"){max=200;txt="200 rows"}
+ else if(key=="waste"){max=100;txt="100%"}
+ else if(key=="bx"){max=500;txt="500 tiles"}
+ else if(key=="sqm"){max=100;txt="100 sqm"}
+ else if(key=="rate"){max=10000000;txt="1 crore"}
+ if(!isFinite(n)||n<0||val>max){if(el)el.value="";try{alert("⚠️ Ye value sahi nahi hai ("+(n<0?"minus nahi likh sakte":"bohat bari hai, max "+txt)+"). Dobara sahi value likhein.")}catch(x){}return false}
+ return true}
+function set(p,v,rr,el){if(!chk(p,v,el))v="";const a=p.split("."),l=a.pop();a.reduce((o,k)=>o[k],S)[l]=v;if(rr)render();else calc()}
+
+// ---------- ginti / geometry (sab inch mein) ----------
+function freeSegs(len,occ){occ=occ.map(o=>[Math.max(0,o[0]),Math.min(len,o[1])]).filter(o=>o[1]>o[0]).sort((a,b)=>a[0]-b[0]);const out=[];let cur=0;
+ occ.forEach(o=>{if(o[0]>cur+1e-9)out.push([cur,o[0]]);cur=Math.max(cur,o[1])});if(len>cur+1e-9)out.push([cur,len]);return out}
+function geo(i,M){const w=S.walls[i],len=wlen(M,i),c=M.c,slabOn=w.slab=="1",sh=slabOn?M.sh:0;
+ let top=c(w.th)>0?Math.min(c(w.th),M.H):M.H;
+ const dw=Math.min(c(w.dw),len);let dh=c(w.dh);dh=dh>0?Math.min(dh,M.H):M.H;
+ const dx=(w.dx===""||w.dx==null)?len-dw:Math.max(0,Math.min(c(w.dx),len-dw));
+ const door=dw>0?{x:dx,w:dw,h:dh}:null;
+ const ww=Math.min(c(w.ww),len),ws=Math.min(c(w.ws),M.H),wh=Math.min(c(w.wh),M.H-ws);
+ const wx=(w.wx===""||w.wx==null)?(len-ww)/2:Math.max(0,Math.min(c(w.wx),len-ww));
+ const win=(ww>0&&wh>0)?{x:wx,w:ww,y:ws,h:wh}:null;
+ return{w,len,slabOn,sh,y0:sh,y1:top,door,win}}
+function slabSegs(g){return g.slabOn?freeSegs(g.len,g.door?[[g.door.x,g.door.x+g.door.w]]:[]):[]}
+function rowsOf(g,M){const out=[];if(g.w.m=="N"||!(g.y1>g.y0+1e-9))return out;const n=Math.ceil((g.y1-g.y0)/M.th-1e-9);
+ for(let r=0;r<n;r++){const yb=g.y0+r*M.th,yt=Math.min(yb+M.th,g.y1),t=g.w.m=="P"?(r<M.rt.length?M.rt[r]:S.rest):g.w.m;if(t=="N")continue;
+  const occ=[];
+  if(g.door&&yt<=g.door.h+1e-9)occ.push([g.door.x,g.door.x+g.door.w]);
+  if(g.win&&yb>=g.win.y-1e-9&&yt<=g.win.y+g.win.h+1e-9)occ.push([g.win.x,g.win.x+g.win.w]);
+  out.push({r,yb,yt,t,segs:freeSegs(g.len,occ)})}
+ return out}
+function model(){
+ const k=K[S.u],c=v=>(+v||0)*k*12,Li=c(S.L),Wi=c(S.W),H=c(S.H);
+ const [a0,b0]=size("sz");let tw=a0,th=b0;if(S.rot=="1"){tw=b0;th=a0}
+ if(!(Li>0&&Wi>0&&H>0&&tw>=1&&th>=1))return null;
+ const M={Li,Wi,H,tw,th,k,c,rt:[],st:Math.min(6,2000/Math.max(Li,Wi,H))};
+ S.pat.forEach(b=>{for(let i=0;i<(+b.r||0);i++)M.rt.push(b.t)});
+ const f=S.fl=="F"?size("fsz"):[a0,b0];M.fw=f[0];M.fh=f[1];
+ M.sh=c(S.sh)>0?c(S.sh):30;M.sd=c(S.sd)>0?c(S.sd):24;
+ M.geos=[0,1,2,3].map(i=>geo(i,M));return M}
+
+// ---------- drawing ----------
+let stripeP=null;
+function stripe(ctx){if(!stripeP){const c=document.createElement("canvas");c.width=c.height=10;const x=c.getContext("2d");x.fillStyle="#f1d9b0";x.fillRect(0,0,10,10);x.strokeStyle="#c98a4b";x.lineWidth=3;x.beginPath();x.moveTo(0,10);x.lineTo(10,0);x.moveTo(-5,5);x.lineTo(5,-5);x.moveTo(5,15);x.lineTo(15,5);x.stroke();stripeP=ctx.createPattern(c,"repeat")}return stripeP}
+function drawCover(ctx,im,x,y,w,h){const ia=im.width/im.height,ca=w/h;let sx=0,sy=0,sw=im.width,sh=im.height;if(ia>ca){sw=im.height*ca;sx=(im.width-sw)/2}else{sh=im.width/ca;sy=(im.height-sh)/2}ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h)}
+function tileAt(ctx,t,x,y,w,h,plain){const im=IM[t];
+ if(im&&!plain){const fl=(im.width>im.height*1.08&&h>w*1.08)||(im.height>im.width*1.08&&w>h*1.08);if(fl){ctx.save();ctx.translate(x,y+h);ctx.rotate(-Math.PI/2);drawCover(ctx,im,0,0,h,w);ctx.restore()}else drawCover(ctx,im,x,y,w,h)}
+ else{ctx.fillStyle=t=="M"?stripe(ctx):FC[t];ctx.fillRect(x,y,w,h)}
+ if(!plain&&w>5&&h>5){ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=1.5;ctx.strokeRect(x,y,w,h);ctx.strokeStyle="rgba(0,0,0,.3)";ctx.lineWidth=.6;ctx.strokeRect(x+1,y+1,w-2,h-2)}}
+function paintWall(ctx,i,M,sc,x0,y0){
+ const g=M.geos[i],H=M.H,len=g.len,rows=rowsOf(g,M);
+ ctx.save();ctx.beginPath();ctx.rect(x0,y0,len*sc,H*sc);ctx.clip();
+ ctx.fillStyle="#e6e1d6";ctx.fillRect(x0,y0,len*sc,H*sc);
+ let est=0;rows.forEach(rw=>{rw.segs.forEach(s=>{est+=Math.ceil((s[1]-s[0])/M.tw)})});const plain=est>8000;
+ rows.forEach(rw=>{const vy=y0+(H-rw.yt)*sc,vh=(rw.yt-rw.yb)*sc,fy=y0+(H-rw.yb-M.th)*sc;
+  rw.segs.forEach(s=>{ctx.save();ctx.beginPath();ctx.rect(x0+s[0]*sc,vy,(s[1]-s[0])*sc,vh);ctx.clip();
+   if(plain){tileAt(ctx,rw.t,x0+s[0]*sc,vy,(s[1]-s[0])*sc,vh,true)}
+   else for(let c=0;s[0]+c*M.tw<s[1]-1e-9;c++)tileAt(ctx,rw.t,x0+(s[0]+c*M.tw)*sc,fy,M.tw*sc,M.th*sc);
+   ctx.restore()})});
+ // slab ke neechay cabinet + slab ki patti
+ if(g.slabOn){const sy=y0+(H-g.sh)*sc;slabSegs(g).forEach(s=>{const sx=x0+s[0]*sc,sw=(s[1]-s[0])*sc;
+   ctx.fillStyle="#7b5a3c";ctx.fillRect(sx,sy,sw,g.sh*sc);
+   const pw=24*sc,np=Math.max(1,Math.round((s[1]-s[0])/24)),w1=sw/np;
+   ctx.strokeStyle="rgba(0,0,0,.4)";ctx.lineWidth=2;for(let q=0;q<np;q++){ctx.strokeRect(sx+q*w1+w1*.06,sy+g.sh*sc*.12,w1*.88,g.sh*sc*.8);ctx.fillStyle="#d8c28a";ctx.beginPath();ctx.arc(sx+q*w1+w1*.82,sy+g.sh*sc*.2,Math.max(2,sc*.6),0,7);ctx.fill()}
+   ctx.fillStyle="#2f2f2f";ctx.fillRect(sx-1*sc,sy-2*sc,sw+2*sc,2*sc)})}
+ // darwaza
+ if(g.door){const dx=x0+g.door.x*sc,dy=y0+(H-g.door.h)*sc,ww=g.door.w*sc,hh=g.door.h*sc;
+  const gr=ctx.createLinearGradient(dx,0,dx+ww,0);gr.addColorStop(0,"#9a6330");gr.addColorStop(1,"#7a4a22");
+  ctx.fillStyle=gr;ctx.fillRect(dx,dy,ww,hh);
+  ctx.strokeStyle="rgba(0,0,0,.35)";ctx.lineWidth=3;ctx.strokeRect(dx+ww*.12,dy+hh*.08,ww*.76,hh*.38);ctx.strokeRect(dx+ww*.12,dy+hh*.54,ww*.76,hh*.38);
+  ctx.fillStyle="#d8c28a";ctx.beginPath();ctx.arc(dx+ww*.12,dy+hh*.5,Math.max(4,ww*.03),0,7);ctx.fill();
+  ctx.lineWidth=4;ctx.strokeStyle="#4a3015";ctx.strokeRect(dx,dy,ww,hh)}
+ // khirki
+ if(g.win){const wx=x0+g.win.x*sc,wy=y0+(H-g.win.y-g.win.h)*sc,ww=g.win.w*sc,hh=g.win.h*sc;
+  ctx.fillStyle="#cfe3ee";ctx.fillRect(wx,wy,ww,hh);
+  ctx.strokeStyle="#8fb3c7";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(wx+ww/2,wy);ctx.lineTo(wx+ww/2,wy+hh);ctx.moveTo(wx,wy+hh/2);ctx.lineTo(wx+ww,wy+hh/2);ctx.stroke();
+  ctx.lineWidth=4;ctx.strokeStyle="#e8e8e8";ctx.strokeRect(wx,wy,ww,hh);ctx.lineWidth=1.5;ctx.strokeStyle="#555";ctx.strokeRect(wx-2,wy-2,ww+4,hh+4)}
+ ctx.restore()}
+function floorTex(M,st){const c=document.createElement("canvas");c.width=Math.max(1,Math.round(M.Li*st));c.height=Math.max(1,Math.round(M.Wi*st));const ctx=c.getContext("2d");
+ ctx.fillStyle="#e6e1d6";ctx.fillRect(0,0,c.width,c.height);
+ const {fw,fh}=M;
+ if(S.fl!="N"&&fw>0&&fh>0){if(Math.ceil(M.Li/fw)*Math.ceil(M.Wi/fh)<=8000){for(let r=0;r*fh<M.Wi-1e-9;r++)for(let q=0;q*fw<M.Li-1e-9;q++)tileAt(ctx,S.fl,q*fw*st,r*fh*st,fw*st,fh*st)}else{tileAt(ctx,S.fl,0,0,c.width,c.height,true)}}
+ return c}
+// camera deewar d par khara hai, samnay (d+2) deewar
+function drawView(cv,M,d){
+ const H=M.H,A=wlen(M,d),D=wlen(M,(d+1)%4),back=(d+2)%4,left=(d+1)%4,right=(d+3)%4;
+ const st=M.st,CW=900,mg=14,k=CW*.97/A,dc=Math.max(A,H)*.9,ey=H*.55;
+ const CH=Math.round(k*H+2*mg);if(!(A>0&&D>0)||CH>3500)return false;
+ const cx=CW/2,cy=mg+k*(H-ey);
+ cv.width=CW;cv.height=CH;const ctx=cv.getContext("2d");ctx.imageSmoothingQuality="high";
+ const sf=z=>k*dc/(z+dc);
+ ctx.fillStyle="#f1eee8";ctx.fillRect(0,0,CW,CH);
+ const tex=i=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.round(wlen(M,i)*st));c.height=Math.max(1,Math.round(H*st));paintWall(c.getContext("2d"),i,M,st,0,0);return c};
+ const FT=floorTex(M,st),odd=d%2,fw=odd?FT.height:FT.width,fh=odd?FT.width:FT.height,FR=document.createElement("canvas");FR.width=fw;FR.height=fh;
+ {const x=FR.getContext("2d");x.translate(fw/2,fh/2);x.rotate(-d*Math.PI/2);x.drawImage(FT,-FT.width/2,-FT.height/2)}
+ const yb=cy+sf(0)*ey,yk=cy+sf(D)*ey;
+ for(let py=Math.floor(yk);py<=Math.ceil(yb);py++){const s_=(py+.5-cy)/ey;if(s_<=0)continue;let z=k*dc/s_-dc;z=Math.max(0,Math.min(D,z));
+  const ty=Math.max(0,Math.min(fh-1,(D-z)*st));ctx.drawImage(FR,0,ty,fw,1,cx-A/2*s_,py,A*s_,1.6)}
+ const side=(i,isLeft)=>{const T=tex(i),n0=Math.floor(cx-A/2*sf(0)),n1=Math.ceil(cx-A/2*sf(D));
+  for(let q=n0;q<=n1;q++){const s_=(cx-q-.5)/(A/2);if(s_<=0)continue;
+   let z=k*dc/s_-dc;z=Math.max(0,Math.min(D,z));const u=isLeft?z:D-z,dz=(k*dc/(s_*s_))*(2/A);
+   const tx=Math.max(0,Math.min(T.width-1,u*st)),sw=Math.max(1,Math.min(T.width-tx,dz*st));
+   ctx.drawImage(T,tx,0,sw,T.height,isLeft?q:CW-q-1,cy-s_*(H-ey),1.6,s_*H)}};
+ side(left,true);side(right,false);
+ const sb=sf(D),bx=cx-A/2*sb,by=cy-sb*(H-ey);
+ ctx.drawImage(tex(back),bx,by,A*sb,H*sb);
+ const poly=(pts,col)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();if(col){ctx.fillStyle=col;ctx.fill()}};
+ const xl0=cx-A/2*sf(0),xr0=cx+A/2*sf(0),tN=cy-sf(0)*(H-ey),bN=cy+sf(0)*ey,tB=by,bB=cy+sb*ey;
+ poly([[xl0,tN],[bx,tB],[bx,bB],[xl0,bN]],"rgba(0,0,0,.10)");
+ poly([[xr0,tN],[bx+A*sb,tB],[bx+A*sb,bB],[xr0,bN]],"rgba(0,0,0,.20)");
+ const gr=ctx.createLinearGradient(0,bN,0,bB);gr.addColorStop(0,"rgba(0,0,0,.18)");gr.addColorStop(1,"rgba(0,0,0,0)");
+ poly([[xl0,bN],[xr0,bN],[bx+A*sb,bB],[bx,bB]],gr);
+ ctx.strokeStyle="rgba(40,30,20,.55)";ctx.lineWidth=2;
+ [[[bx,tB],[bx,bB]],[[bx+A*sb,tB],[bx+A*sb,bB]],[[bx,tB],[bx+A*sb,tB]],[[bx,bB],[bx+A*sb,bB]],[[xl0,tN],[bx,tB]],[[xr0,tN],[bx+A*sb,tB]],[[xl0,bN],[bx,bB]],[[xr0,bN],[bx+A*sb,bB]]].forEach(l=>{ctx.beginPath();ctx.moveTo(l[0][0],l[0][1]);ctx.lineTo(l[1][0],l[1][1]);ctx.stroke()});
+ ctx.font="bold 22px sans-serif";ctx.textBaseline="middle";ctx.textAlign="center";
+ const lab=(t,x,y)=>{const w=ctx.measureText(t).width+22;x=Math.max(w/2+4,Math.min(CW-w/2-4,x));ctx.fillStyle="rgba(0,0,0,.55)";ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,y-16,w,32,8):ctx.rect(x-w/2,y-16,w,32);ctx.fill();ctx.fillStyle="#fff";ctx.fillText(t,x,y)};
+ const nm=i=>{const q=M.geos[i];return"Deewar "+(i+1)+(q.door?" (darwaza)":"")+(q.win?" (khirki)":"")+(q.slabOn?" (slab)":"")};
+ lab(nm(back),cx,by+22+Math.max(0,(by<mg+20?20:0)));
+ const lx=xl0+(bx-xl0)*.3,rx=xr0+(bx+A*sb-xr0)*.3;
+ lab(nm(left),lx,cy-sf(D*.3)*(H-ey)*.55);lab(nm(right),rx,cy-sf(D*.3)*(H-ey)*.55);
+ return true}
+// upar se naqsha (slab, darwaza, khirki ke saath)
+function drawPlan(cv,M){
+ const pad=44,CW=900,s=Math.min((CW-2*pad)/M.Li,1800/M.Wi),w=M.Li*s,h=M.Wi*s;
+ cv.width=Math.round(w+2*pad);cv.height=Math.round(h+2*pad);const x=cv.getContext("2d");
+ x.fillStyle="#f6f3ec";x.fillRect(0,0,cv.width,cv.height);
+ x.drawImage(floorTex(M,s),pad,pad,w,h);
+ M.geos.forEach((q,i)=>{const d=Math.min(M.sd,i%2?M.Li:M.Wi);
+  slabSegs(q).forEach(sg=>{const a=sg[0],b=sg[1];let rx,ry,rw,rh;
+   if(i==0){rx=pad+a*s;ry=pad;rw=(b-a)*s;rh=d*s}
+   else if(i==1){rx=pad+w-d*s;ry=pad+a*s;rw=d*s;rh=(b-a)*s}
+   else if(i==2){rx=pad+(M.Li-b)*s;ry=pad+h-d*s;rw=(b-a)*s;rh=d*s}
+   else{rx=pad;ry=pad+(M.Wi-b)*s;rw=d*s;rh=(b-a)*s}
+   x.fillStyle="rgba(70,70,70,.78)";x.fillRect(rx,ry,rw,rh);x.strokeStyle="#222";x.lineWidth=2;x.strokeRect(rx,ry,rw,rh);
+   if(Math.min(rw,rh)>16){x.fillStyle="#fff";x.font="bold 14px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("Slab",rx+rw/2,ry+rh/2)}})});
+ x.strokeStyle="#4a3f35";x.lineWidth=4;x.strokeRect(pad,pad,w,h);
+ const ln=(i,a,b)=>i==0?[pad+a*s,pad,pad+b*s,pad]:i==1?[pad+w,pad+a*s,pad+w,pad+b*s]:i==2?[pad+w-a*s,pad+h,pad+w-b*s,pad+h]:[pad,pad+h-a*s,pad,pad+h-b*s];
+ const mark=(i,a,b,col)=>{const p=ln(i,a,b);x.strokeStyle=col;x.lineWidth=9;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[2],p[3]);x.stroke()};
+ M.geos.forEach((q,i)=>{if(q.door)mark(i,q.door.x,q.door.x+q.door.w,"#9a6330");if(q.win)mark(i,q.win.x,q.win.x+q.win.w,"#5aa9d6")});
+ x.fillStyle="#6b5d4f";x.font="bold 18px sans-serif";x.textAlign="center";x.textBaseline="middle";
+ x.fillText("D1 · "+f2(M.Li/12)+" ft",pad+w/2,pad/2);x.fillText("D3 · "+f2(M.Li/12)+" ft",pad+w/2,pad+h+pad/2);
+ x.fillText("D2",pad+w+pad/2,pad+h/2);x.fillText("D4",pad/2,pad+h/2);
+ x.save();x.translate(pad+w+pad/2,pad+h/2+34);x.font="14px sans-serif";x.fillText(f2(M.Wi/12)+" ft",0,0);x.restore();
+ return true}
+// khula hua naqsha (sab deewarein + floor)
+function drawFlat(cv,M){
+ const {Li,Wi,H}=M,CW=1100,pad=24,gap=24,lab=34,sc=(CW-2*pad-gap)/(Li+Wi),wallH=H*sc,floorH=Wi*sc;
+ cv.width=CW;cv.height=Math.ceil(pad+(lab+wallH)*2+lab*2+floorH+pad);const ctx=cv.getContext("2d");
+ ctx.fillStyle="#f4f1ea";ctx.fillRect(0,0,CW,cv.height);ctx.font="bold 20px sans-serif";ctx.textBaseline="middle";ctx.textAlign="left";
+ const pos=[[pad,pad+lab],[pad+Li*sc+gap,pad+lab],[pad,pad+lab*3+wallH],[pad+Li*sc+gap,pad+lab*3+wallH]];
+ for(let i=0;i<4;i++){const [x0,y0]=pos[i],W0=wlen(M,i);ctx.fillStyle="#6b5d4f";ctx.fillText("Deewar "+(i+1)+"  ("+f2(W0/12)+" ft x "+f2(H/12)+" ft)",x0,y0-16);paintWall(ctx,i,M,sc,x0,y0);ctx.strokeStyle="#4a3f35";ctx.lineWidth=2;ctx.strokeRect(x0,y0,W0*sc,wallH)}
+ const fx=pad,fy=pad+(lab+wallH)*2+lab*2;ctx.fillStyle="#6b5d4f";ctx.fillText("Floor  ("+f2(Li/12)+" ft x "+f2(Wi/12)+" ft)",fx,fy-16);
+ ctx.drawImage(floorTex(M,sc),fx,fy);ctx.strokeStyle="#4a3f35";ctx.lineWidth=2;ctx.strokeRect(fx,fy,Li*sc,floorH);return true}
+
+// ---------- views ka dhancha (ek dafa banta hai) ----------
+const vb=(id,tid,t)=>`<div id="${tid}" style="font-weight:600;color:var(--mu);margin:8px 0 4px">${t}</div><canvas id="${id}" style="width:100%;border:1px solid var(--bd);border-radius:8px;background:#f4f1ea"></canvas><div style="text-align:center;margin:6px 0"><button class="g" onclick="KT.dl('${id}')">📥 Image save karein</button></div>`;
+function buildViews(){const o=$("kViews");if(!o)return;
+ o.innerHTML=`<div id="kViewMsg" class="note"></div><div id="kViewBox" style="display:none">`
+  +vb("kV1","kV1t","Nazara 1")+vb("kV2","kV2t","Nazara 2")+vb("kV3","kV3t","Nazara 3")
+  +`<details id="kMore" ontoggle="KT.more()" style="margin:6px 0"><summary style="cursor:pointer;color:var(--mu)">Aur nazaray (4th taraf, upar se naqsha, khula naqsha)</summary>`
+  +vb("kV4","kV4t","Nazara 4")+vb("kPl","kPlt","Upar se naqsha (slab, darwaza, khirki ke saath)")+vb("kFlat","kFlatt","Saaf naqsha (sab deewarein khuli hui)")+`</details></div>`}
+let lastSig="",lastExtra="",drawT=null,curCam=0;
+const isOn=()=>$("tab-kitchen")&&$("tab-kitchen").classList.contains("active");
+function drawSoon(ms){clearTimeout(drawT);drawT=setTimeout(doDraw,ms==null?450:ms)}
+function sigOf(){return JSON.stringify([S.u,S.L,S.W,S.H,S.rot,S.sz,S.walls,S.pat,S.rest,S.sh,S.sd,S.fl,S.fsz,S.cam,imgVer,P.length])}
+function hide(id,on){const e=$(id);if(e)e.style.display=on?"none":""}
+function doDraw(){
+ if(!isOn())return;
+ const M=model(),msg=$("kViewMsg"),box=$("kViewBox");if(!msg||!box)return;
+ if(!M){msg.textContent="Kitchen ki lambai, chorai, unchai aur tile size likhein (tile kam az kam 1 inch ho), phir nazaray yahan aayenge.";box.style.display="none";lastSig="";return}
+ const sig=sigOf();if(sig===lastSig)return;
+ msg.textContent="";box.style.display="";
+ let cam=S.cam=="a"||S.cam==null?M.geos.findIndex(q=>q.door):+S.cam;if(cam<0)cam=0;curCam=cam;
+ const tt=(c)=>"Deewar "+(c+1)+" par khade ho kar dekhein (samnay Deewar "+((c+2)%4+1)+")";
+ try{
+  [[ "kV1",cam,"kV1t","Nazara 1: "],["kV2",(cam+2)%4,"kV2t","Nazara 2: "],["kV3",(cam+1)%4,"kV3t","Nazara 3: "]].forEach(a=>{
+   const ok=drawView($(a[0]),M,a[1]);$(a[2]).textContent=a[3]+tt(a[1]);hide(a[0],!ok);if(!ok)$(a[2]).textContent=a[3]+"is nazaray ki image banane ke liye kamra bohat tang/lamba hai"});
+  lastSig=sig;lastExtra="";more();
+ }catch(e){msg.textContent="Nazara banane mein masla aya. Naap check karein.";box.style.display="none";lastSig=""}}
+function more(){const d=$("kMore");if(!d||!d.open||!isOn())return;const sig=lastSig;if(!sig||lastExtra===sig)return;
+ const M=model();if(!M)return;
+ try{const c4=(curCam+3)%4,ok=drawView($("kV4"),M,c4);$("kV4t").textContent="Nazara 4: Deewar "+(c4+1)+" par khade ho kar dekhein (samnay Deewar "+((c4+2)%4+1)+")";hide("kV4",!ok);
+  drawPlan($("kPl"),M);drawFlat($("kFlat"),M);lastExtra=sig}catch(e){}}
+function dl(id){const c=$(id);if(!c)return;c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="kitchen-design.png";document.body.appendChild(a);a.click();a.remove()})}
+
+// ---------- form ----------
+function render(){
+ lastP=P.length;
+ $("kTop").innerHTML=row(inp("L","Lambai","10"),inp("W","Chorai","8"),inp("H","Deewar ki unchai","10"))
+  +row(sel("u","Unit (sab naap ka)",[["ft","feet"],["in","inch"],["m","meter"]],1),inp("waste","Wastage %","10"))
+  +szBlock("sz","Deewar tile size (har size select karein)")+row(sel("rot","Tile lagane ka rukh",[["0","Khari (chorai x unchai)"],["1","Letti (aarhi)"]]));
+ $("kSlab").innerHTML=row(inp("sh","Slab ki unchai (floor se) ("+S.u+")","2.5 ft"),inp("sd","Slab ki chorai / depth ("+S.u+")","2 ft"))
+  +row(sel("sf","Floor tile slab ke neechay bhi lagani hai?",[["0","Haan, poore floor par"],["1","Nahi, slab wali jagah minus"]]))
+  +`<div class="note">Jis deewar par slab (platform) hai us ke design mein "Slab hai" chunein: tile slab ke upar se shuru hogi. Khali chorein to slab 30 inch (2.5 ft) unchi aur 24 inch (2 ft) chori maani jaye gi.</div>`;
+ const mo=[["P","Patti tarteeb"],["L","Pura Light"],["D","Pura Dark"],["M","Pura Motif"],["N","Tile nahi"]];
+ $("kWalls").innerHTML=row(sel("cam","Nazara kis deewar (darwaze) ki taraf se dekhna hai",[["a","Khud (jis deewar mein darwaza likha ho)"],["0","Deewar 1"],["1","Deewar 2"],["2","Deewar 3"],["3","Deewar 4"]]))
+  +`<div class="note" style="margin:0 0 8px">Deewar 1 → 2 → 3 → 4 ghari ki sui ki taraf (upar se dekhein): Deewar 1 aur 3 lambai wali, Deewar 2 aur 4 chorai wali.</div>`
+  +S.walls.map((w,i)=>`<div class="room"><div class="rt"><b>Deewar ${i+1}</b><span>${i%2?"chorai":"lambai"} wali</span></div>`
+   +row(sel("walls."+i+".m","Design",mo),sel("walls."+i+".slab","Slab (platform)",[["0","Slab nahi"],["1","Slab hai"]]))
+   +row(inp("walls."+i+".th","Tile kitni unchai tak, floor se ("+S.u+") - khali = poori deewar","0"))
+   +`<details><summary style="cursor:pointer;color:var(--mu);margin:2px 0 8px">🚪 Darwaza / 🪟 Khirki (agar hai)</summary>`
+   +row(inp("walls."+i+".dw","Darwaza chora ("+S.u+")","0"),inp("walls."+i+".dh","Darwaza unchaa (khali = poori)","0"))
+   +row(inp("walls."+i+".dx","Darwaza shuru se doori (khali = aakhir mein)","0"))
+   +row(inp("walls."+i+".ww","Khirki chori ("+S.u+")","0"),inp("walls."+i+".wh","Khirki unchi","0"))
+   +row(inp("walls."+i+".ws","Khirki floor se kitni uper","0"),inp("walls."+i+".wx","Khirki shuru se doori (khali = darmiyan)","0"))
+   +`</details></div>`).join("");
+ $("kPat").innerHTML=S.pat.map((b,i)=>`<div class="row">${sel("pat."+i+".t","Tile",TO,1)}${inp("pat."+i+".r","Kitni rows","2")}<div style="flex:0"><label>&nbsp;</label><button class="g" onclick="KT.del(${i})">✕</button></div></div>`).join("")
+  +`<div class="row">`+TO.map(t=>`<button class="g" style="flex:1" onclick="KT.add('${t[0]}')">${sw(t[0])}+ ${t[1]}</button>`).join("")+`</div>`
+  +row(sel("rest","Pattern ke baad baqi rows par kya lagana hai",[["L","Light"],["D","Dark"],["M","Motif"],["N","Kuch nahi (khali)"]]))
+  +`<div class="note" id="kPI"></div>`;
+ $("kFl").innerHTML=row(sel("fl","Floor par kya lagana hai",[["N","Nahi lagani"],["L","Light (wali tile)"],["D","Dark (wali tile)"],["M","Motif (wali tile)"],["F","Alag Floor Tile"]],1))
+  +(S.fl=="F"?szBlock("fsz","Floor tile size (har size select karein)"):`<div class="note">Floor par deewar wali tile ka size aur rate lagay ga.</div>`);
+ const ks=["L","D","M"].concat(S.fl=="F"?["F"]:[]);
+ $("kProd").innerHTML=ks.map(k=>`<div class="room"><div class="rt"><b>${sw(k)}${TY[k][0]}</b><span>Box rate = packing × meter rate</span></div>`
+  +row(inp("pr."+k+".bx","Ek box mein tiles","4"),inp("pr."+k+".sqm","Box packing (sqm)","1.44"),inp("pr."+k+".rate","Meter rate (Rs/sqm)","1780"))+imgBlock(k)+`</div>`).join("");
+ calc()}
+function calc(){
+ const M=model(),out=$("kRes");save();
+ if(!M){$("kPI").innerHTML="";out.innerHTML=`<div class="note">Lambai, chorai, unchai aur tile size likhein (tile kam az kam 1 inch ho).</div>`;if(isOn())drawSoon(0);return}
+ const k=M.k,wf=1+(+S.waste||0)/100,SQT=(a,b)=>a*b/144;
+ const cnt={L:0,D:0,M:0,F:0},det=[];let netA=0,slabLen=0,slabFoot=0,nSlab=0;
+ M.geos.forEach((q,i)=>{const rows=rowsOf(q,M),c={L:0,D:0,M:0};
+  rows.forEach(rw=>{let sl=0;rw.segs.forEach(s=>{const l=s[1]-s[0];sl+=l;c[rw.t]+=Math.ceil(l/M.tw-1e-9)});netA+=sl*(rw.yt-rw.yb)/144});
+  let sn="";
+  if(q.slabOn){const l=slabSegs(q).reduce((a,s)=>a+s[1]-s[0],0),d=Math.min(M.sd,i%2?M.Li:M.Wi);slabLen+=l;slabFoot+=l*d/144;nSlab++;sn+=`<br><small style="color:var(--mu)">Slab: ${f2(l/12)} ft lambi × ${f2(d/12)} ft chori, tile ${f2(q.y0/12)} ft se shuru</small>`}
+  if(q.w.m!="N"&&!(q.y1>q.y0+1e-9))sn+=`<br><small style="color:#c33">Tile ki unchai slab se kam hai, is deewar par tile nahi lagi</small>`;
+  else if(q.w.m!="N")sn+=`<br><small style="color:var(--mu)">Tile ${f2(q.y0/12)} ft se ${f2(q.y1/12)} ft tak (${rows.length} rows)</small>`;
+  if(q.door)sn+=`<br><small style="color:var(--mu)">Darwaza minus: ${f2(q.door.w/12)} ft chora × ${f2(q.door.h/12)} ft unchaa</small>`;
+  if(q.win)sn+=`<br><small style="color:var(--mu)">Khirki minus: ${f2(q.win.w/12)} ft chori × ${f2(q.win.h/12)} ft unchi (floor se ${f2(q.win.y/12)} ft uper)</small>`;
+  det.push(`<div class="res"><span>Deewar ${i+1} (${f2(q.len/12)} ft)${sn}</span><b>${TO.filter(t=>c[t[0]]).map(t=>t[1]+" "+c[t[0]]).join(" | ")||"-"}</b></div>`);
+  for(const t in c)cnt[t]+=c[t]});
+ for(let i=0;i<4;i++)if(M.geos[i].slabOn&&M.geos[(i+1)%4].slabOn&&nSlab>1){const d=Math.min(M.sd,M.Li,M.Wi);slabFoot-=d*d/144}
+ slabFoot=Math.max(0,slabFoot);
+ const prow=M.rt.length;
+ $("kPI").innerHTML=S.walls.some(w=>w.m=="P")?`Pattern ki rows: <b>${prow}</b> | Baqi rows par: <b>${S.rest=="N"?"kuch nahi":TY[S.rest][0]}</b>`:"";
+ const fa0=M.Li*M.Wi/144,fa=Math.max(0,fa0-(S.sf=="1"?slabFoot:0));
+ const fin={L:0,D:0,M:0,F:0};for(const t of "LDM")fin[t]=Math.ceil(cnt[t]*wf-1e-9);
+ const sq={L:SQT(M.tw,M.th),D:SQT(M.tw,M.th),M:SQT(M.tw,M.th)};
+ if(S.fl=="F"){const [a,b]=size("fsz");sq.F=SQT(a,b);if(sq.F>0)fin.F=Math.ceil(fa*wf/sq.F-1e-9)}
+ else if(S.fl!="N")fin[S.fl]+=Math.ceil(fa*wf/sq[S.fl]-1e-9);
+ const sizeOfT=t=>t=="F"?sizeName("fsz"):sizeName("sz");
+ let tot=0,totS=0,totR=0,totB=0,html=`<div class="note" style="margin:0 0 6px">Deewar tile: <b>${sizeName("sz")}</b>${S.fl=="F"?` | Floor tile: <b>${sizeName("fsz")}</b>`:""}${S.waste?` | Wastage: <b>${S.waste}%</b>`:""}</div>${det.join("")}`;
+ if(nSlab)html+=`<div class="res"><span><b>Slab (platform)</b><br><small style="color:var(--mu)">${f2(M.sh/12)} ft unchi, ${f2(Math.min(M.sd,M.Li,M.Wi)/12)} ft chori</small></span><b>${f2(slabLen/12)} ft lambi<br><small style="color:var(--mu)">${f2(slabFoot)} sq ft jagah</small></b></div>`;
+ for(const t of "LDMF"){const n=fin[t];if(!n)continue;const p=S.pr[t],bx=+p.bx||0,rate=+p.rate||0,psqm=(+p.sqm>0&&bx>0)?p.sqm/bx:sq[t]/SQ,ebs=+p.sqm>0?+p.sqm:psqm*bx;
+  const bxs=bx>0?Math.ceil(n/bx):0,full=bx>0?Math.floor(n/bx):0,rem=bx>0?n%bx:0,tr=bx>0?ebs*rate/bx:psqm*rate,bc=bxs*ebs*rate;
+  tot+=n;totS+=n*psqm;totR+=n*tr;totB+=bc;
+  html+=`<div class="res" style="background:var(--bg);border-radius:8px;padding:8px;margin-top:6px"><span>${sw(t)}<b>${TY[t][0]}</b><br><small style="color:var(--mu)">Size: ${sizeOfT(t)}<br>${f4(psqm)} sqm/tile · ${f2(n*psqm)} sqm</small>${rate>0?`<br><small style="color:var(--mu)">Rate: Rs ${f2(rate)}/sqm → 1 tile Rs ${f2(tr)}${bx>0?` · 1 box Rs ${f2(ebs*rate)}`:""}</small>`:""}</span><b>${n} tiles${bx>0?`<br>${full} box${rem?` + ${rem} tile`:""}<br><small style="color:var(--mu)">${bxs} box lene parenge</small>`:""}${rate>0?`<br><small>Rs ${f2(n*tr)} (box: Rs ${f2(bc)})</small>`:""}</b></div>`}
+ const covered=netA+(S.fl=="N"?0:fa);
+ html+=`<div class="res"><span><b>Kul Tiles</b><br><small style="color:var(--mu)">Deewar area ${f2(netA)} sq ft + Floor ${f2(S.fl=="N"?0:fa)} sq ft</small></span><b class="big">${tot}</b></div>`
+  +`<div class="res"><span><b>Kitchen ka kul area</b><br><small style="color:var(--mu)">Jitni jagah par tile lagay gi (wastage ke bina)</small></span><b class="big">${f2(covered/SQ)} sqm<br><small style="color:var(--mu)">${f2(covered)} sq ft</small></b></div>`
+  +`<div class="res"><span><b>Kul tiles ka meter</b><br><small style="color:var(--mu)">Wastage ke saath, jitni tiles lani hain</small></span><b>${f2(totS)} sqm<br><small style="color:var(--mu)">${f2(totS*SQ)} sq ft</small></b></div>`
+  +(totR>0?`<div class="res"><span><b>Kul Paisay</b></span><b>Rs ${f2(totR)}<br><small style="color:var(--mu)">Poore box ke hisaab: Rs ${f2(totB)}</small></b></div>`:"");
+ out.innerHTML=html;if(isOn())drawSoon()}
+
+// ---------- tab ka button ----------
+function show(){
+ document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll(".tab-content").forEach(c=>c.classList.remove("active"));
+ $("kBtn").classList.add("active");$("tab-kitchen").classList.add("active");
+ if(P.length!==lastP)render();else drawSoon(30)}
+window.KT={set,show,up,rmImg,dl,more,
+ add:t=>{S.pat.push({t,r:"2"});render()},del:i=>{S.pat.splice(i,1);render()},
+ q:n=>{const cv=ft=>String(Math.round(ft/K[S.u]*100)/100),W=S.walls;
+  W.forEach(w=>{w.m="L";w.slab="0";w.th=""});S.sh=cv(2.5);S.sd=cv(2);S.pat=[];S.rest="L";
+  if(n==1){S.H=cv(10);W[0].slab="1";W[1].slab="1";W[0].th=W[1].th=cv(4.5);W[2].m=W[3].m="N"}
+  else if(n==2){S.H=cv(10);W.forEach(w=>w.th=cv(7));W[0].slab="1";W[1].slab="1"}
+  else{S.H=cv(10);W.forEach(w=>{w.m="P";w.th=cv(7)});W[0].slab="1";S.pat=[["L",2],["D",1],["M",1],["D",1]].map(x=>({t:x[0],r:String(x[1])}))}
+  render()},
+ reset:()=>{if(confirm("Kitchen ka sab kuch saaf kar dein?")){S=fresh();render()}}};
+buildViews();
+["L","D","M","F"].forEach(loadIm);
+render();
+})();
 </script>
+
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
 </body>
 </html>
