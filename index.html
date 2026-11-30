@@ -7,6 +7,9 @@
 <title>Tile Calculator - Bond Calculator</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#b4501e">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tile Calc">
@@ -1499,7 +1502,36 @@ render();
 })();
 </script>
 
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    // ?v=32 = GitHub Pages / browser ko naya sw.js lene par majboor karta hai
+    navigator.serviceWorker.register("sw.js?v=32").then(reg=>{
+      // Naya version aaye to foran activate + 1 baar auto-reload
+      reg.addEventListener("updatefound",()=>{
+        const nw=reg.installing;
+        if(!nw)return;
+        nw.addEventListener("statechange",()=>{
+          if(nw.state==="installed" && navigator.serviceWorker.controller){
+            if(!sessionStorage.getItem("tc-reloaded-v32")){
+              sessionStorage.setItem("tc-reloaded-v32","1");
+              location.reload();
+            }
+          }
+        });
+      });
+      // Har khulne par naya version check karo
+      setInterval(()=>{try{reg.update()}catch(e){}}, 60*1000);
+    }).catch(()=>{});
+    // Agar SW ne kaha naya version hai to reload
+    let _reloading=false;
+    navigator.serviceWorker.addEventListener("controllerchange",()=>{
+      if(_reloading)return; _reloading=true;
+      if(!sessionStorage.getItem("tc-reloaded-v32")){sessionStorage.setItem("tc-reloaded-v32","1");location.reload();}
+    });
+  });
+}
+</script>
 
 <script>
 const RV=(()=>{
