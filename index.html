@@ -55,6 +55,12 @@ button.bond{background:var(--ac2)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <style>
+/* K2 Zoom - Mobile + Computer */
+.k2-zoom-wrap{overflow:auto;border:1px solid var(--bd);border-radius:10px;background:#f4f1ea;max-height:70vh;touch-action:none;position:relative}
+.k2-zoom-wrap canvas{transform-origin:0 0;display:block}
+.k2-zoom-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 6px}
+.k2-zoom-bar button{padding:10px 14px;font-size:16px}
+.k2-zoom-bar .k2-zoom-val{min-width:52px;text-align:center;font-weight:700;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 4px;font-size:14px}
 .kd-zoom{overflow:auto;border:1px solid var(--bd);border-radius:10px;background:#f8f5ef;touch-action:pan-x pan-y;max-height:520px}
 .kd-zoom canvas{display:block;margin:auto;cursor:grab}
 .kd-row{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:8px;background:var(--bg)}
@@ -200,7 +206,15 @@ button.bond{background:var(--ac2)}
 <h2 style="margin-top:14px">🖼️ Meri Saved Tiles — Ek Baar Upload, Baar Baar Use</h2>
 <div class="note">Jo bhi photo aap <b>ek baar</b> upload karenge, woh yahan <b>save</b> ho jayegi. Uske baad kisi bhi tile par click karein — wahan se <b>usi photo par click</b> karein, dobara <b>Choose File nahi</b> karna parega. Photo yahan se delete bhi kar sakte hain — delete ab <b>poori tarah</b> hota hai, wapas nahi aati.</div>
 <div id="k2Library" style="margin-top:8px"></div>
-<div style="margin-top:10px"><canvas id="k2Canvas" width="1000" height="962" style="width:100%;height:auto;border:1px solid var(--bd);border-radius:10px;background:#f4f1ea"></canvas></div>
+<div class="k2-zoom-bar">
+<button class="g" onclick="K2Zoom.out()" title="Zoom Out">➖</button>
+<span class="k2-zoom-val" id="k2ZoomVal">100%</span>
+<button class="g" onclick="K2Zoom.in()" title="Zoom In">➕</button>
+<button class="g" onclick="K2Zoom.reset()" title="100% par wapas">100%</button>
+<button class="g" onclick="K2Zoom.full()" title="Full Screen">⛶ Full Screen</button>
+<span class="note" style="margin:0">Mobile: 2 ungli se pinch • Computer: Ctrl + Wheel / drag se ghumayein • Double-click = 100%</span>
+</div>
+<div class="k2-zoom-wrap" id="k2ZoomWrap"><canvas id="k2Canvas" width="1000" height="962" style="width:100%;height:auto;background:#f4f1ea"></canvas></div>
 <div class="row" style="flex-wrap:wrap;margin-top:8px"><button onclick="K2.save(true)">💾 Save Design</button><button class="g" onclick="K2.download()">⬇ Diagram PNG Download</button><button class="g" onclick="K2.reset()">Reset</button><span id="k2Info" class="note" style="margin:0"></span></div>
 <h2 style="margin-top:16px">🧾 Total Hisaab — Washroom Tab Jaisa (Custom Box)</h2>
 <div class="note">Har tile ka <b>apna rate</b> neeche likhein — <b>meter rate (Rs / sqm)</b>, <b>ek box mein kitni tiles</b>, <b>box packing (sqm)</b>. Sab boxes <b>khali</b> hain — apna rate khud likhein. Uper diagram mein jo tile jitni lagi hai, neeche uska hisaab <b>khud</b> aa jayega.</div>
@@ -1506,15 +1520,15 @@ render();
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{
     // ?v=32 = GitHub Pages / browser ko naya sw.js lene par majboor karta hai
-    navigator.serviceWorker.register("sw.js?v=32").then(reg=>{
+    navigator.serviceWorker.register("sw.js?v=33").then(reg=>{
       // Naya version aaye to foran activate + 1 baar auto-reload
       reg.addEventListener("updatefound",()=>{
         const nw=reg.installing;
         if(!nw)return;
         nw.addEventListener("statechange",()=>{
           if(nw.state==="installed" && navigator.serviceWorker.controller){
-            if(!sessionStorage.getItem("tc-reloaded-v32")){
-              sessionStorage.setItem("tc-reloaded-v32","1");
+            if(!sessionStorage.getItem("tc-reloaded-v33")){
+              sessionStorage.setItem("tc-reloaded-v33","1");
               location.reload();
             }
           }
@@ -1527,7 +1541,7 @@ if("serviceWorker" in navigator){
     let _reloading=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{
       if(_reloading)return; _reloading=true;
-      if(!sessionStorage.getItem("tc-reloaded-v32")){sessionStorage.setItem("tc-reloaded-v32","1");location.reload();}
+      if(!sessionStorage.getItem("tc-reloaded-v33")){sessionStorage.setItem("tc-reloaded-v33","1");location.reload();}
     });
   });
 }
@@ -1771,6 +1785,42 @@ return {init,draw,setSlab,setSlabColor,clearSlab,setH,setRow,preset,pick,crop,sa
 })();
 try{ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',()=>{ try{K2.init();}catch(e){} }); } else { K2.init(); } }catch(e){}
 window.addEventListener('load',()=>{ try{K2.draw();}catch(e){} });
+</script>
+
+<script>
+/* ===== 🔍 K2 ZOOM - Mobile (pinch) + Computer (Ctrl+Wheel / drag) ===== */
+const K2Zoom=(()=>{
+  let z=1, tx=0, ty=0, lastDist=0, lastX=0, lastY=0, dragging=false, moved=false;
+  const wrap=()=>document.getElementById('k2ZoomWrap');
+  const cv=()=>document.getElementById('k2Canvas');
+  const val=()=>document.getElementById('k2ZoomVal');
+  function apply(){ const c=cv(); if(!c)return; c.style.transform=`translate(${tx}px,${ty}px) scale(${z})`; if(val())val().textContent=Math.round(z*100)+'%'; }
+  function setZoom(nz,cx,cy){ const w=wrap(); nz=Math.max(0.5,Math.min(4,nz)); if(cx!=null&&w){ const r=w.getBoundingClientRect(); const px=cx-r.left, py=cy-r.top; tx=px-(px-tx)*(nz/z); ty=py-(py-ty)*(nz/z); } z=nz; apply(); }
+  function init(){
+    const w=wrap(), c=cv(); if(!w||!c||w.dataset.zoomOn)return; w.dataset.zoomOn='1';
+    // Computer: Ctrl + Wheel = zoom, normal wheel = scroll
+    w.addEventListener('wheel',e=>{ if(!e.ctrlKey&&!e.metaKey)return; e.preventDefault(); setZoom(z*(e.deltaY<0?1.12:0.9), e.clientX, e.clientY); },{passive:false});
+    // Computer: drag se pan (sirf zoom hone par, click se tile select na toote is liye drag ke baad click rokte hain)
+    w.addEventListener('mousedown',e=>{ dragging=true; moved=false; lastX=e.clientX; lastY=e.clientY; });
+    window.addEventListener('mousemove',e=>{ if(!dragging)return; const dx=e.clientX-lastX, dy=e.clientY-lastY; if(Math.abs(dx)+Math.abs(dy)>4)moved=true; tx+=dx; ty+=dy; lastX=e.clientX; lastY=e.clientY; apply(); });
+    window.addEventListener('mouseup',()=>{ dragging=false; if(moved){ setTimeout(()=>moved=false,50); } });
+    c.addEventListener('click',e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); } }, true);
+    // Mobile: 2 ungli pinch zoom + 1 ungli drag pan
+    w.addEventListener('touchstart',e=>{ if(e.touches.length===2){ lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); } else if(e.touches.length===1){ lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; } },{passive:true});
+    w.addEventListener('touchmove',e=>{
+      if(e.touches.length===2){ e.preventDefault(); const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); if(lastDist>0){ const cx=(e.touches[0].clientX+e.touches[1].clientX)/2, cy=(e.touches[0].clientY+e.touches[1].clientY)/2; setZoom(z*(d/lastDist), cx, cy); } lastDist=d; }
+      else if(e.touches.length===1 && z>1){ e.preventDefault(); const dx=e.touches[0].clientX-lastX, dy=e.touches[0].clientY-lastY; tx+=dx; ty+=dy; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; apply(); }
+    },{passive:false});
+    // Double-click / double-tap = 100%
+    w.addEventListener('dblclick',()=>reset());
+  }
+  function reset(){ z=1; tx=0; ty=0; apply(); }
+  function full(){ const w=wrap(); if(!w)return; if(document.fullscreenElement)document.exitFullscreen(); else (w.requestFullscreen&&w.requestFullscreen()); }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+  // Kitchen tab khulne par bhi init (canvas tab me hidden hota hai)
+  window.addEventListener('load',()=>setTimeout(init,500));
+  return {in(){setZoom(z*1.25)}, out(){setZoom(z/1.25)}, reset, full, set:setZoom};
+})();
 </script>
 </body>
 </html>
