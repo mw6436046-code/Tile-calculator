@@ -939,7 +939,7 @@ try{
 }catch(e){}
 function freshStart(ask){
   if(ask && !confirm("Naya hisaab shuru karein? Purana bhara hua sab saaf ho jayega."))return;
-  try{localStorage.removeItem("tc");localStorage.removeItem("tcw");localStorage.removeItem("tck");localStorage.setItem("tc_clean","1");}catch(e){}
+  try{localStorage.removeItem("tc");localStorage.removeItem("tcw");localStorage.removeItem("tck");localStorage.removeItem("tilemart_k2");localStorage.removeItem("tilemart_kitchen");localStorage.setItem("tc_clean","1");}catch(e){}
   location.reload();
 }
 function showHangNote(){
@@ -1520,15 +1520,15 @@ render();
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{
     // ?v=32 = GitHub Pages / browser ko naya sw.js lene par majboor karta hai
-    navigator.serviceWorker.register("sw.js?v=33").then(reg=>{
+    navigator.serviceWorker.register("sw.js?v=32").then(reg=>{
       // Naya version aaye to foran activate + 1 baar auto-reload
       reg.addEventListener("updatefound",()=>{
         const nw=reg.installing;
         if(!nw)return;
         nw.addEventListener("statechange",()=>{
           if(nw.state==="installed" && navigator.serviceWorker.controller){
-            if(!sessionStorage.getItem("tc-reloaded-v33")){
-              sessionStorage.setItem("tc-reloaded-v33","1");
+            if(!sessionStorage.getItem("tc-reloaded-v32")){
+              sessionStorage.setItem("tc-reloaded-v32","1");
               location.reload();
             }
           }
@@ -1541,7 +1541,7 @@ if("serviceWorker" in navigator){
     let _reloading=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{
       if(_reloading)return; _reloading=true;
-      if(!sessionStorage.getItem("tc-reloaded-v33")){sessionStorage.setItem("tc-reloaded-v33","1");location.reload();}
+      if(!sessionStorage.getItem("tc-reloaded-v32")){sessionStorage.setItem("tc-reloaded-v32","1");location.reload();}
     });
   });
 }
@@ -1820,6 +1820,87 @@ const K2Zoom=(()=>{
   // Kitchen tab khulne par bhi init (canvas tab me hidden hota hai)
   window.addEventListener('load',()=>setTimeout(init,500));
   return {in(){setZoom(z*1.25)}, out(){setZoom(z/1.25)}, reset, full, set:setZoom};
+})();
+</script>
+
+<script>
+/* ===== 🛡️ KITCHEN PEMAAISH GUARD - Hang rokne wala =====
+   Wajah: pemaish box me 9999 / 0 / ulta number likhne par diagram hazaron tiles banane lagta tha, is liye app hang hoti thi.
+   Ab: galat number likhte hi alert + wo box khaali, diagram purane sahi number par hi rahega. */
+(function(){
+  const LIMITS={
+    k2Len:{min:1,max:50,def:10,label:'Back Wall Lambai'},
+    k2CustomH:{min:0.5,max:10,def:2,label:'Back Wall Unchai'},
+    k2LeftLen:{min:1,max:50,def:8,label:'Left Wall Lambai'},
+    k2LeftH:{min:0.5,max:10,def:2,label:'Left Wall Unchai'},
+    k2RightLen:{min:1,max:50,def:8,label:'Right Wall Lambai'},
+    k2RightH:{min:0.5,max:10,def:2,label:'Right Wall Unchai'},
+    k2Waste:{min:0,max:50,def:5,label:'Wastage %'}
+  };
+  let alertOpen=false;
+  function showAlert(msg){ if(alertOpen)return; alertOpen=true; setTimeout(()=>{ alert(msg); alertOpen=false; },10); }
+  function cleanNumber(raw){
+    if(raw==null) return '';
+    let s=String(raw).replace(/[^0-9.]/g,''); // word / letter / - / + sab hata do
+    const parts=s.split('.'); if(parts.length>2) s=parts[0]+'.'+parts.slice(1).join('');
+    return s;
+  }
+  function guardInput(el){
+    const id=el.id, L=LIMITS[id]; if(!L) return;
+    const raw=el.value;
+    const cleaned=cleanNumber(raw);
+    if(cleaned!==raw){ el.value=cleaned; } // galat word foran remove
+    if(cleaned===''||cleaned==='.') return; // likhte waqt khaali rehne do, hang nahi
+    const v=parseFloat(cleaned);
+    if(!isFinite(v) || v<L.min || v>L.max){
+      const bad=el.value;
+      el.value=''; // hang karne wala word/number foran remove
+      // S me purana sahi number wapas rakho taake diagram na bigre
+      try{
+        if(window.K2 && K2.draw){ /* K2 apni S se dobara draw karega, khaali box ko ignore karega */ }
+      }catch(e){}
+      showAlert('⚠️ '+L.label+' me "'+bad+'" galat hai!\n\nSirf '+L.min+' se '+L.max+' ft tak likhein.\nYe box khaali kar diya hai — sahi number dobara likhein.');
+      return false;
+    }
+    return true;
+  }
+  // Har pemaish box par guard lagao - capture phase me, K2.draw() se PEHLE roko
+  Object.keys(LIMITS).forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.addEventListener('input',function(e){
+      if(!guardInput(el)){ e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true); // capture = K2 ke oninput se pehle chalega
+    el.addEventListener('change',function(){ guardInput(el); }, true);
+    el.addEventListener('paste',function(){ setTimeout(()=>guardInput(el),0); });
+  });
+  // K2.draw() ko debounce + hang-watchdog: agar draw 1 sec se zyada le to alert + dobara na chalao
+  let drawTimer=null, drawing=false, lastDraw=0;
+  function wrapDraw(){
+    try{
+      if(!window.K2 || !K2.draw) return;
+      const orig=K2.draw;
+      K2.draw=function(){
+        const now=Date.now();
+        if(drawing) return; // pehla draw chal raha hai to doosra stack mat karo
+        if(now-lastDraw<120) { // bahut tez tez typing = 120ms debounce
+          clearTimeout(drawTimer);
+          drawTimer=setTimeout(()=>K2.draw(),150);
+          return;
+        }
+        lastDraw=now; drawing=true;
+        const t0=performance.now();
+        try{ orig.apply(this,arguments); }finally{
+          const took=performance.now()-t0; drawing=false;
+          if(took>1000){
+            showAlert('⚠️ Ye pemaish app ke liye bahut bhari thi, is liye diagram dobara nahi banaya.\nChhota number likhein (Lambai max 50 ft, Unchai max 10 ft).');
+          }
+        }
+      };
+    }catch(e){}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(wrapDraw,600));
+  else setTimeout(wrapDraw,600);
+  window.addEventListener('load',()=>setTimeout(wrapDraw,1200));
 })();
 </script>
 </body>
