@@ -62,7 +62,7 @@ button.bond{background:var(--ac2)}
 </style>
 </head>
 <body>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><h1 id="appTitle" style="margin:6px 0 12px">🧱 Tile Business Calculator <span style="font-size:11px;background:#1d1d1b;color:#fff;padding:2px 7px;border-radius:20px;vertical-align:middle">BUILD-v39</span></h1><button onclick="freshStart(true)" style="white-space:nowrap;background:#b4501e;color:#fff">🔄 Naya Hisaab</button><button id="settingBtn" onclick="openSettings()" style="white-space:nowrap;display:none">⚙️ Setting</button><button id="adminBtn" onclick="openAdmin()" style="white-space:nowrap;background:#1d1d1b;color:#fff;display:none">🔐 Admin</button><span id="adminState" style="font-size:11px;color:var(--mu)"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><h1 id="appTitle" style="margin:6px 0 12px">🧱 Tile Business Calculator <span style="font-size:11px;background:#1d1d1b;color:#fff;padding:2px 7px;border-radius:20px;vertical-align:middle">BUILD-v42</span></h1><button onclick="freshStart(true)" style="white-space:nowrap;background:#b4501e;color:#fff">🔄 Naya Hisaab</button><button id="settingBtn" onclick="openSettings()" style="white-space:nowrap;display:none">⚙️ Setting</button><button id="adminBtn" onclick="openAdmin()" style="white-space:nowrap;background:#1d1d1b;color:#fff;display:none">🔐 Admin</button><span id="adminState" style="font-size:11px;color:var(--mu)"></span></div>
 
 <div class="navbar">
 <button class="tab-btn active" onclick="switchTab('tiles')">Tiles Calculator</button>
@@ -77,7 +77,7 @@ button.bond{background:var(--ac2)}
 <div class="card">
 <h2>1. Kamray / Pemaish</h2>
 <div id="rooms"></div>
-<button onclick="addRoom()">+ Naya Kamra</button>
+<button onclick="addRoom()">+ Naya Kamra</button> <button class="g" onclick="clearTab('tiles')">🧹 Tiles Tab Saaf Karein</button>
 <div class="note">Lambai aur chorai alag alag unit mein likh sakte hain (feet, inch, meter).</div>
 </div>
 
@@ -132,6 +132,7 @@ button.bond{background:var(--ac2)}
 <div class="row" style="margin-top:12px"><div><label>Tiles ke Total Meter (Sq Meter) - Auto Tiles se ayega ya khud likho</label><input id="bondArea" type="number" inputmode="decimal" oninput="calcBond()"></div></div>
 <div class="row"><div><label>1 Bond Bag Kitne Meter Cover Karta Hai? (Company kehti 3 meter)</label><input id="bondCoverage" type="number" inputmode="decimal" oninput="calcBond()"></div><div><label>Bond Bag Weight</label><select id="bondWeight" onchange="calcBond()"><option value="20" selected>20kg Bag</option><option value="25">25kg Bag</option><option value="10">10kg Bag</option><option value="custom">Custom</option></select></div></div>
 <div class="row"><div><label>Wastage % (Bond ka extra)</label><input id="bondWaste" type="number" oninput="calcBond()"></div><div><label>Bond Bag Rate (Rs) - Optional</label><input id="bondRate" type="number" oninput="calcBond()"></div></div>
+<div class="row" style="margin-top:10px"><button class="g" onclick="clearTab('bond')">🧹 Bond Tab Saaf Karein</button></div>
 <div class="card" id="bondOut" style="margin-top:12px;background:var(--bg)"></div>
 <div class="note">Example: Agar 2 meter hai to 1 bag, 5 meter hai to 2 bags. Formula: Total Meter ÷ Coverage per Bag = Bond Bags (ceil)</div>
 <div class="row" style="margin-top:10px">
@@ -166,7 +167,7 @@ button.bond{background:var(--ac2)}
 <div class="card"><h2>4. Floor</h2><div id="wFl"></div></div>
 <div class="card"><h2>5. Packing aur Rate</h2><div id="wProd"></div></div>
 <div class="card" id="wOut"></div>
-<div class="card" style="text-align:center"><button class="g" onclick="W.reset()">Washroom saaf karein</button></div>
+<div class="card" style="text-align:center"><button class="g" onclick="clearTab('wash')">🧹 Washroom Tab Saaf Karein</button></div>
 </div>
 
 <!-- KITCHEN TAB -->
@@ -202,15 +203,20 @@ button.bond{background:var(--ac2)}
 <div class="note">Jo bhi photo aap <b>ek baar</b> upload karenge, woh yahan <b>save</b> ho jayegi. Uske baad kisi bhi tile par click karein — wahan se <b>usi photo par click</b> karein, dobara <b>Choose File nahi</b> karna parega. Photo yahan se delete bhi kar sakte hain — delete ab <b>poori tarah</b> hota hai, wapas nahi aati.</div>
 <div id="k2Library" style="margin-top:8px"></div>
 <div class="k2-zoom-bar" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 6px"><button class="g" onclick="K2Zoom.out()">➖</button><span id="k2ZoomVal" style="min-width:52px;text-align:center;font-weight:700;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 4px">100%</span><button class="g" onclick="K2Zoom.in()">➕</button><button class="g" onclick="K2Zoom.reset()">100%</button><button class="g" onclick="K2Zoom.full()">⛶ Full Screen</button><span class="note" style="margin:0">Mobile: 2 ungli pinch • Computer: Ctrl + Wheel</span></div><div id="k2ZoomWrap" style="overflow:auto;border:1px solid var(--bd);border-radius:10px;background:#f4f1ea;max-height:70vh;touch-action:none"><canvas id="k2Canvas" width="1000" height="962" style="width:100%;height:auto;background:#f4f1ea;transform-origin:0 0"></canvas></div><div id="k2WallFloorSummary" style="margin-top:10px"></div>
-<div class="row" style="flex-wrap:wrap;margin-top:8px"><button onclick="K2.save(true)">💾 Save Design</button><button class="g" onclick="K2.download()">⬇ Diagram PNG Download</button><button class="g" onclick="K2.reset()">Reset</button><span id="k2Info" class="note" style="margin:0"></span></div>
+<div class="row" style="flex-wrap:wrap;margin-top:8px"><button onclick="K2.save(true)">💾 Save Design</button><button class="g" onclick="K2.download()">⬇ Diagram PNG Download</button><button class="g" onclick="clearTab('kitchen')" style="background:#b4501e;color:#fff">🧹 Kitchen Saaf Karein</button><span id="k2Info" class="note" style="margin:0"></span></div>
 <h2 style="margin-top:16px">🧾 Total Hisaab — Washroom Tab Jaisa (Custom Box)</h2>
 <div class="note">Har tile ka <b>apna rate</b> neeche likhein — <b>meter rate (Rs / sqm)</b>, <b>ek box mein kitni tiles</b>, <b>box packing (sqm)</b>. Sab boxes <b>khali</b> hain — apna rate khud likhein. Uper diagram mein jo tile jitni lagi hai, neeche uska hisaab <b>khud</b> aa jayega.</div>
 <div class="row"><div><label>Wastage % (toot-phoot / cutting)</label><input type="number" id="k2Waste" value="5" min="0" oninput="K2.setWaste(this.value)"></div><div><label>Rate kis hisaab se?</label><select id="k2RateMode" onchange="K2.draw()"><option value="sqm">Meter rate — Rs / sqm (Washroom jaisa)</option><option value="tile">Per tile rate — Rs / tile</option><option value="box">Per box rate — Rs / box</option></select></div></div>
 <div id="k2Rates" style="margin-top:8px"></div>
 <div id="k2Total" style="margin-top:10px"></div>
+<div style="margin-top:16px;padding:14px;background:#fff3e8;border:2px solid #b4501e;border-radius:12px;text-align:center">
+<div style="font-weight:700;font-size:15px;margin-bottom:8px">Kitchen khatam — yahan se bhi saaf kar sakte ho 👇</div>
+<button onclick="clearTab('kitchen')" style="background:#b4501e;color:#fff;border:none;border-radius:10px;padding:14px 28px;font-size:16px;font-weight:700;width:100%">🧹 Kitchen Saaf Karein — Sab Boxes Khaali</button>
+<div class="note" style="margin:8px 0 0">Sirf Kitchen saaf hoga — Tiles / Bond / Washroom ko kuch nahi hoga.</div>
+</div>
 </div>
 <div class="card" style="text-align:center">
-<button class="g" onclick="resetAll()">Sab saaf karein</button>
+<button class="g" onclick="resetAll()">🧹 Sab Tabs Saaf Karein (Sab Kuch)</button>
 <p class="note">Sirf andaza hai. Asli kaam se pehle thora extra tile/bond rakhein.</p>
 </div>
 
@@ -495,7 +501,7 @@ function openAccentCrop(i,imgObj){
   };start()
 }
 refreshAccentImgs();
-function resetAll(){if(confirm("Sab kuch saaf kar dein?")){localStorage.removeItem("tc");location.reload()}}
+function resetAll(){if(confirm("Sab tabs ka sab kuch saaf kar dein? (Tiles + Bond + Washroom + Kitchen)")){try{localStorage.removeItem("tc");localStorage.removeItem("tcw");localStorage.removeItem("tck");localStorage.removeItem("tilemart_k2");localStorage.removeItem("tilemart_kitchen");}catch(e){}location.reload()}}
 {const _c=calc;let _tpT=null,_lastTP="";
 calc=function(){
   _c();
@@ -1507,7 +1513,7 @@ render();
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{
     // ?v=32 = GitHub Pages / browser ko naya sw.js lene par majboor karta hai
-    navigator.serviceWorker.register("sw.js?v=32").then(reg=>{
+    navigator.serviceWorker.register("sw-v42.js?v=32").then(reg=>{
       // Naya version aaye to foran activate + 1 baar auto-reload
       reg.addEventListener("updatefound",()=>{
         const nw=reg.installing;
@@ -1633,7 +1639,7 @@ const el=id=>document.getElementById(id);
 const COLORS={Light:'#f5f0e6',Dark:'#4a4a48',Motif:'#e8dcc8','White Marble':'#fdfdfb',Custom:'#d9e8ff',Floor:'#e9ddc8'};
 const NAMES={Light:'Light',Dark:'Dark',Motif:'Motif','White Marble':'White Marble',Custom:'Custom (Photo)',Floor:'Floor Tile'};
 const DEF_RATE={bx:'',sqm:'',rate:''};
-let S={len:10,height:2,rows:['Light','Light'],photos:{},zoom:1,cells:null,cellPhotos:{},leftLen:8,leftH:2,leftCells:null,leftPhotos:{},rightLen:8,rightH:2,rightCells:null,rightPhotos:{},rightCab:'1',rightOn:'1',waste:5,floorLen:10,floorWid:8,floorLen:10,floorWid:8,rates:{},library:[],lastPhoto:'',_v:'light2'};
+let S={len:10,height:2,rows:['Light','Light'],photos:{},zoom:1,cells:null,cellPhotos:{},leftLen:8,leftH:2,leftCells:null,leftPhotos:{},rightLen:8,rightH:2,rightCells:null,rightPhotos:{},rightCab:'1',rightOn:'1',waste:5,floorLen:10,floorWid:8,rates:{},library:[],lastPhoto:'',_v:'light2'};
 ['Light','Dark','Motif','White Marble','Custom','Floor'].forEach(k=>{S.rates[k]={...DEF_RATE}});
 try{const s=JSON.parse(localStorage.getItem('tilemart_k2')||'null'); if(s&&s.rows) S=s;}catch(e){}
 if(S._v!=='light2'){ if(S._v!=='light1'){ S.rows=(S.rows||[]).map(()=> 'Light'); S.cells=null; S.leftCells=null; S.rightCells=null; S.cellPhotos={}; S.leftPhotos={}; S.rightPhotos={}; S.photos={}; } S.rates={}; ['Light','Dark','Motif','White Marble','Custom','Floor'].forEach(k=>{S.rates[k]={...DEF_RATE}}); S._v='light2'; try{localStorage.setItem('tilemart_k2',JSON.stringify(S))}catch(e){} }
@@ -1740,7 +1746,7 @@ c.save(); c.clearRect(0,0,W,H); c.translate(W/2,H/2); c.scale(S.zoom,S.zoom); c.
 const bg=getKitchenBg();
 if(bg&&bg.complete){c.drawImage(bg,0,0,W,H);} else {c.fillStyle='#efe9dd'; c.fillRect(0,0,W,H);}
 const lerp=(a,b,t)=>a+(b-a)*t;
-// 1. BACK WALL - BUILD-v39: Height ke saath cabinet upar/neeche. bsH=55xHeight, neeche line 467 FIXED.
+// 1. BACK WALL - BUILD-v42: Height ke saath cabinet upar/neeche. bsH=55xHeight, neeche line 467 FIXED.
 const n=S.rows.length, cols=colsCount();
 const bsH=Math.max(55,Math.min(320,55*(S.height||2)));
 const bsY=467-bsH, bsX=200, bsW=614;
@@ -1752,7 +1758,7 @@ const rh=bsH/n, cw=bsW/cols;
 for(let i=0;i<n;i++){const y=bsY+bsH-(i+1)*rh; for(let k=0;k<cols;k++){const des=S.cells[i][k]||S.rows[i]; const photoUrl=S.cellPhotos['C'+i+'_'+k]||S.photos[des]||''; const A={x:bsX+k*cw,y:y}, B={x:bsX+(k+1)*cw,y:y}, C={x:bsX+(k+1)*cw,y:y+rh}, D={x:bsX+k*cw,y:y+rh}; quad(c,A,B,C,D,des,photoUrl);}}
 const bSh=c.createLinearGradient(0,bsY,0,bsY+26); bSh.addColorStop(0,'rgba(0,0,0,0.24)'); bSh.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=bSh; c.fillRect(bsX,bsY,bsW,26);
 c.restore();
-// 2. LEFT WALL - BUILD-v39: Left Height ke saath cabinet upar/neeche. Neeche line FIXED.
+// 2. LEFT WALL - BUILD-v42: Left Height ke saath cabinet upar/neeche. Neeche line FIXED.
 if(el('k2LeftOn').value=='1'){
   const _dL=55*((S.leftH||2)-2);
   if(_dL!==0 && bg && bg.complete){ try{ c.save(); c.beginPath(); c.rect(0,Math.min(100,100-_dL),200,280+Math.abs(_dL)); c.clip(); c.drawImage(bg, 0,100,200,260, 0,100-_dL,200,260); c.restore(); }catch(e){} }
@@ -1765,7 +1771,7 @@ if(el('k2LeftOn').value=='1'){
   const lSh=c.createLinearGradient(0,357-_dL,0,460); lSh.addColorStop(0,'rgba(0,0,0,0.18)'); lSh.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=lSh; c.fillRect(0,357-_dL,200,160);
   c.restore();
 }
-// 3. RIGHT WALL - BUILD-v39: Right Height ke saath cabinet upar/neeche. Neeche line FIXED.
+// 3. RIGHT WALL - BUILD-v42: Right Height ke saath cabinet upar/neeche. Neeche line FIXED.
 if(el('k2RightOn')&&el('k2RightOn').value=='1'){
   const _dR=55*((S.rightH||2)-2);
   if(_dR!==0 && bg && bg.complete){ try{ c.save(); c.beginPath(); c.rect(814,Math.min(100,100-_dR),186,280+Math.abs(_dR)); c.clip(); c.drawImage(bg, 814,100,186,260, 814,100-_dR,186,260); c.restore(); }catch(e){} }
@@ -1799,7 +1805,25 @@ function openCrop(im,cb){let sel={x:0,y:0,w:im.width,h:im.height}; const ov=docu
 function pick(input,key){const f=input.files&&input.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{const im=new Image(); im.onload=()=>{openCrop(im,(url)=>{S.photos[key]=url; if(key==='Slab'){S.slab='Photo';syncSlabControls();} else addToLibrary(url); const pv=el('k2Prev'+key); if(pv){pv.src=url; pv.style.display='block';} save(); draw();});}; im.src=r.result;}; r.readAsDataURL(f); input.value='';}
 function crop(key){const u2=S.photos[key]; if(!u2)return alert('Pehle '+key+' ki photo select karein'); const im2=new Image(); im2.onload=()=>{openCrop(im2,(url)=>{S.photos[key]=url; if(key==='Slab'){S.slab='Photo';syncSlabControls();} else addToLibrary(url); const pv=el('k2Prev'+key); if(pv){pv.src=url; pv.style.display='block';} save(); draw();});}; im2.src=u2;}
 function download(){const cv=el('k2Canvas'); cv.toBlob(b=>{const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='kitchen-diagram.png'; a.click();});}
-function reset(){if(!confirm('Kitchen diagram reset karein?'))return; S={len:10,height:2,rows:['Light','Light'],photos:{},zoom:1,cells:null,cellPhotos:{},leftLen:8,leftH:2,leftCells:null,leftPhotos:{},rightLen:8,rightH:2,rightCells:null,rightPhotos:{},rightCab:'1',rightOn:'1',waste:5,rates:{},library:[],lastPhoto:'',_v:'light2'}; ['Light','Dark','Motif','White Marble','Custom','Floor'].forEach(k=>{S.rates[k]={...DEF_RATE};}); try{localStorage.removeItem('tilemart_k2')}catch(e){} el('k2Len').value=10; el('k2Height').value=2; el('k2CustomH').value=2; if(el('k2LeftLen'))el('k2LeftLen').value=8; if(el('k2LeftH'))el('k2LeftH').value=2; if(el('k2RightLen'))el('k2RightLen').value=8; if(el('k2RightH'))el('k2RightH').value=2; if(el('k2RightCab'))el('k2RightCab').value='1'; if(el('k2RightOn'))el('k2RightOn').value='1'; if(el('k2Waste'))el('k2Waste').value=5; if(el('k2FloorLen'))el('k2FloorLen').value=10; if(el('k2FloorWid'))el('k2FloorWid').value=8; syncSlabControls(); renderRows(); renderGrid(); renderLeftGrid(); renderRightGrid(); renderRates(); renderLibrary(); draw();}
+function reset(skipConfirm){if(!skipConfirm && !confirm('Kitchen ka SAB kuch saaf kar dein? (Walls + Floor pemaish + Tile Size + Rates + Photos) Baaki tabs ko kuch nahi hoga.'))return;
+  S={len:10,height:2,rows:['Light','Light'],photos:{},zoom:1,cells:null,cellPhotos:{},leftLen:8,leftH:2,leftCells:null,leftPhotos:{},rightLen:8,rightH:2,rightCells:null,rightPhotos:{},rightCab:'1',rightOn:'1',waste:5,rates:{},library:[],lastPhoto:'',_v:'light2',floorLen:10,floorWid:8,slab:'White Marble',slabColor:'#fdfdfb',slabPhoto:''};
+  ['Light','Dark','Motif','White Marble','Custom','Floor'].forEach(k=>{S.rates[k]={...DEF_RATE};});
+  try{localStorage.removeItem('tilemart_k2');localStorage.removeItem('tilemart_kitchen');}catch(e){}
+  const _set=(id,v)=>{const e=el(id); if(e)e.value=v;};
+  _set('k2Len',''); _set('k2Height',2); _set('k2CustomH','');
+  _set('k2LeftLen',''); _set('k2LeftH',''); _set('k2RightLen',''); _set('k2RightH','');
+  _set('k2RightCab','1'); _set('k2RightOn','1'); _set('k2LeftOn','1');
+  _set('k2Waste',''); _set('k2FloorLen',''); _set('k2FloorWid','');
+  _set('k2Size','12x24'); _set('k2Orient','leti'); _set('k2Pat','straight');
+  _set('k2Floor','Light'); _set('k2FloorSize','24x24'); _set('k2Grout','#9e9e9e');
+  _set('k2Slab','White Marble'); _set('k2SlabColor','#fdfdfb'); _set('k2RateMode','sqm');
+  try{
+    const card=el('k2Card'); if(card){ card.querySelectorAll('input[type=file]').forEach(i=>{try{i.value=''}catch(e){}}); card.querySelectorAll('[id^=k2Prev]').forEach(p=>{p.src=''; p.style.display='none';}); }
+    const fa=el('k2FloorArea'); if(fa)fa.textContent='80 sq ft (10 x 8)';
+  }catch(e){}
+  syncSlabControls(); renderRows(); renderGrid(); renderLeftGrid(); renderRightGrid(); renderRates(); renderLibrary(); draw();
+  try{save();}catch(e){}
+  if(!skipConfirm) alert('Kitchen saaf ho gaya ✅');}
 function init(){syncSlabControls();el('k2Len').value=S.len; el('k2Height').value=S.height; el('k2CustomH').value=S.height; if(el('k2LeftLen'))el('k2LeftLen').value=S.leftLen; if(el('k2LeftH'))el('k2LeftH').value=S.leftH; if(el('k2RightLen'))el('k2RightLen').value=S.rightLen; if(el('k2RightH'))el('k2RightH').value=S.rightH; if(el('k2RightCab'))el('k2RightCab').value=S.rightCab||'1'; if(el('k2RightOn'))el('k2RightOn').value=S.rightOn||'1'; if(el('k2Waste'))el('k2Waste').value=S.waste; if(el('k2FloorLen'))el('k2FloorLen').value=S.floorLen||S.len||10; if(el('k2FloorWid'))el('k2FloorWid').value=S.floorWid||8; renderRows(); renderGrid(); renderLeftGrid(); renderRightGrid(); renderRates(); renderLibrary(); draw(); el('k2Len').addEventListener('input',()=>{S.len=+el('k2Len').value||10; save(); draw();}); ['k2Size','k2Orient','k2Pat','k2Floor','k2Grout','k2Slab','k2FloorSize'].forEach(id=>{const e2=el(id); if(e2)e2.addEventListener('change',()=>{save(); draw();});});}
 return {init,draw,setSlab,setSlabColor,clearSlab,setH,setRow,preset,pick,crop,save,download,reset,openCell,openLeft,openRight,clearFloor,setRate,setWaste,calcTotal,delLib,zoom(f){if(f==1)S.zoom=1; else S.zoom=Math.max(0.6,Math.min(2,S.zoom*f)); draw();}};
 })();
@@ -1808,7 +1832,39 @@ window.addEventListener('load',()=>{ try{K2.draw();}catch(e){} });
 </script>
 
 <script>
-/* BUILD-v39: Kitchen Guard + Zoom + SW v39 */
+/* BUILD-v42: Har tab ka ALAG Clear */
+function clearTab(tab){
+  if(tab==='kitchen'){
+    if(typeof K2!=='undefined' && K2.reset){ K2.reset(true); return; }
+    try{localStorage.removeItem('tilemart_k2');localStorage.removeItem('tilemart_kitchen');}catch(e){}
+    location.reload(); return;
+  }
+  if(tab==='wash'){ if(window.W && W.reset){ W.reset(); return; } return; }
+  if(tab==='tiles'){
+    if(!confirm('Tiles Calculator tab saaf kar dein? Bond tab ko kuch nahi hoga.'))return;
+    try{
+      let s=null; try{s=JSON.parse(localStorage.getItem('tc')||'null')}catch(e){s=null}
+      const f=(s&&s.f)||{};
+      const bondF={}; Object.keys(f).forEach(k=>{ if(k.toLowerCase().indexOf('bond')===0) bondF[k]=f[k]; });
+      localStorage.setItem('tc', JSON.stringify({rooms:[{n:'Kamra 1',l:'',lu:'ft',w:'',wu:'ft'}], f:bondF}));
+    }catch(e){}
+    location.reload(); return;
+  }
+  if(tab==='bond'){
+    if(!confirm('Bond Calculator tab saaf kar dein? Tiles tab ko kuch nahi hoga.'))return;
+    try{
+      let s=null; try{s=JSON.parse(localStorage.getItem('tc')||'null')}catch(e){s=null}
+      const f=(s&&s.f)||{}; const rooms=(s&&s.rooms)||[];
+      const keepF={}; Object.keys(f).forEach(k=>{ if(k.toLowerCase().indexOf('bond')!==0) keepF[k]=f[k]; });
+      localStorage.setItem('tc', JSON.stringify({rooms:rooms, f:keepF}));
+    }catch(e){}
+    location.reload(); return;
+  }
+}
+</script>
+
+<script>
+/* BUILD-v42: Kitchen Guard + Zoom + SW v42 */
 (function(){
   const LIMITS={k2Len:[1,50,10,'Back Wall Lambai'],k2CustomH:[0.5,10,2,'Back Wall Unchai'],k2LeftLen:[1,50,8,'Left Wall Lambai'],k2LeftH:[0.5,10,2,'Left Wall Unchai'],k2RightLen:[1,50,8,'Right Wall Lambai'],k2RightH:[0.5,10,2,'Right Wall Unchai'],k2FloorLen:[1,50,10,'Floor Lambai'],k2FloorWid:[1,50,8,'Floor Chorai'],k2Waste:[0,50,5,'Wastage %']};
   let alertOpen=false;
@@ -1847,12 +1903,12 @@ window.addEventListener('load',()=>{ try{K2.draw();}catch(e){} });
 <script>
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("sw.js?v=39").then(reg=>{
+    navigator.serviceWorker.register("sw-v42.js?v=42").then(reg=>{
       reg.addEventListener("updatefound",()=>{
         const nw=reg.installing; if(!nw)return;
         nw.addEventListener("statechange",()=>{
           if(nw.state==="installed" && navigator.serviceWorker.controller){
-            if(!sessionStorage.getItem("tc-reloaded-v39")){sessionStorage.setItem("tc-reloaded-v39","1"); location.reload();}
+            if(!sessionStorage.getItem("tc-reloaded-v42")){sessionStorage.setItem("tc-reloaded-v42","1"); location.reload();}
           }
         });
       });
