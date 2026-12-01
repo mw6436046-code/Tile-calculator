@@ -55,12 +55,6 @@ button.bond{background:var(--ac2)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <style>
-/* K2 Zoom - Mobile + Computer */
-.k2-zoom-wrap{overflow:auto;border:1px solid var(--bd);border-radius:10px;background:#f4f1ea;max-height:70vh;touch-action:none;position:relative}
-.k2-zoom-wrap canvas{transform-origin:0 0;display:block}
-.k2-zoom-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 6px}
-.k2-zoom-bar button{padding:10px 14px;font-size:16px}
-.k2-zoom-bar .k2-zoom-val{min-width:52px;text-align:center;font-weight:700;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 4px;font-size:14px}
 .kd-zoom{overflow:auto;border:1px solid var(--bd);border-radius:10px;background:#f8f5ef;touch-action:pan-x pan-y;max-height:520px}
 .kd-zoom canvas{display:block;margin:auto;cursor:grab}
 .kd-row{border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:8px;background:var(--bg)}
@@ -68,7 +62,7 @@ button.bond{background:var(--ac2)}
 </style>
 </head>
 <body>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><h1 id="appTitle" style="margin:6px 0 12px">🧱 Tile Business Calculator</h1><button onclick="freshStart(true)" style="white-space:nowrap;background:#b4501e;color:#fff">🔄 Naya Hisaab</button><button id="settingBtn" onclick="openSettings()" style="white-space:nowrap;display:none">⚙️ Setting</button><button id="adminBtn" onclick="openAdmin()" style="white-space:nowrap;background:#1d1d1b;color:#fff;display:none">🔐 Admin</button><span id="adminState" style="font-size:11px;color:var(--mu)"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><h1 id="appTitle" style="margin:6px 0 12px">🧱 Tile Business Calculator <span style="font-size:11px;background:#1d1d1b;color:#fff;padding:2px 7px;border-radius:20px;vertical-align:middle">BUILD-v37</span></h1><button onclick="freshStart(true)" style="white-space:nowrap;background:#b4501e;color:#fff">🔄 Naya Hisaab</button><button id="settingBtn" onclick="openSettings()" style="white-space:nowrap;display:none">⚙️ Setting</button><button id="adminBtn" onclick="openAdmin()" style="white-space:nowrap;background:#1d1d1b;color:#fff;display:none">🔐 Admin</button><span id="adminState" style="font-size:11px;color:var(--mu)"></span></div>
 
 <div class="navbar">
 <button class="tab-btn active" onclick="switchTab('tiles')">Tiles Calculator</button>
@@ -206,15 +200,7 @@ button.bond{background:var(--ac2)}
 <h2 style="margin-top:14px">🖼️ Meri Saved Tiles — Ek Baar Upload, Baar Baar Use</h2>
 <div class="note">Jo bhi photo aap <b>ek baar</b> upload karenge, woh yahan <b>save</b> ho jayegi. Uske baad kisi bhi tile par click karein — wahan se <b>usi photo par click</b> karein, dobara <b>Choose File nahi</b> karna parega. Photo yahan se delete bhi kar sakte hain — delete ab <b>poori tarah</b> hota hai, wapas nahi aati.</div>
 <div id="k2Library" style="margin-top:8px"></div>
-<div class="k2-zoom-bar">
-<button class="g" onclick="K2Zoom.out()" title="Zoom Out">➖</button>
-<span class="k2-zoom-val" id="k2ZoomVal">100%</span>
-<button class="g" onclick="K2Zoom.in()" title="Zoom In">➕</button>
-<button class="g" onclick="K2Zoom.reset()" title="100% par wapas">100%</button>
-<button class="g" onclick="K2Zoom.full()" title="Full Screen">⛶ Full Screen</button>
-<span class="note" style="margin:0">Mobile: 2 ungli se pinch • Computer: Ctrl + Wheel / drag se ghumayein • Double-click = 100%</span>
-</div>
-<div class="k2-zoom-wrap" id="k2ZoomWrap"><canvas id="k2Canvas" width="1000" height="962" style="width:100%;height:auto;background:#f4f1ea"></canvas></div>
+<div class="k2-zoom-bar" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 6px"><button class="g" onclick="K2Zoom.out()">➖</button><span id="k2ZoomVal" style="min-width:52px;text-align:center;font-weight:700;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 4px">100%</span><button class="g" onclick="K2Zoom.in()">➕</button><button class="g" onclick="K2Zoom.reset()">100%</button><button class="g" onclick="K2Zoom.full()">⛶ Full Screen</button><span class="note" style="margin:0">Mobile: 2 ungli pinch • Computer: Ctrl + Wheel</span></div><div id="k2ZoomWrap" style="overflow:auto;border:1px solid var(--bd);border-radius:10px;background:#f4f1ea;max-height:70vh;touch-action:none"><canvas id="k2Canvas" width="1000" height="962" style="width:100%;height:auto;background:#f4f1ea;transform-origin:0 0"></canvas></div>
 <div class="row" style="flex-wrap:wrap;margin-top:8px"><button onclick="K2.save(true)">💾 Save Design</button><button class="g" onclick="K2.download()">⬇ Diagram PNG Download</button><button class="g" onclick="K2.reset()">Reset</button><span id="k2Info" class="note" style="margin:0"></span></div>
 <h2 style="margin-top:16px">🧾 Total Hisaab — Washroom Tab Jaisa (Custom Box)</h2>
 <div class="note">Har tile ka <b>apna rate</b> neeche likhein — <b>meter rate (Rs / sqm)</b>, <b>ek box mein kitni tiles</b>, <b>box packing (sqm)</b>. Sab boxes <b>khali</b> hain — apna rate khud likhein. Uper diagram mein jo tile jitni lagi hai, neeche uska hisaab <b>khud</b> aa jayega.</div>
@@ -1659,10 +1645,10 @@ function deleteSavedPhoto(url){if(!url)return false; S.library=(S.library||[]).f
 function renderLibrary(){const box=el('k2Library'); if(!box)return; const lib=allSavedPhotos(); if(!lib.length){box.innerHTML='<div class="note" style="margin:0">Abhi koi saved photo nahi — kisi bhi tile par click karke ya uper se ek baar photo upload karein, woh yahan save ho jayegi.</div>'; return;} box.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap">'+lib.map((u,idx)=>'<div style="position:relative;width:86px;text-align:center"><img src="'+u+'" style="width:86px;height:64px;object-fit:cover;border:2px solid #2e7d32;border-radius:8px;display:block"><span style="font-size:11px;font-weight:700">Saved '+(idx+1)+'</span><button onclick="K2.delLib('+idx+')" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#c62828;color:#fff;border:none;cursor:pointer;font-size:12px">✖</button></div>').join('')+'</div><div class="note" style="margin:6px 0 0">Tareeqa: kisi tile ke dabbe par click karein → neeche <b>Saved Designs</b> mein se isi photo par click karein → ho gaya, dobara upload nahi karna.</div>';}
 function delLib(idx){const lib=allSavedPhotos(); const url=lib[idx]; if(!url)return; if(!confirm('Is saved photo ko POORI TARAH delete karein? Jahan jahan ye photo lagi hui hai, wahan se bhi hat jayegi aur Light ho jayegi.'))return; deleteSavedPhoto(url);}
 function tileWH(){const parts=el('k2Size').value.split('x').map(Number); const lo=Math.min(parts[0],parts[1]), hi=Math.max(parts[0],parts[1]); return el('k2Orient').value==='khari'?[lo,hi]:[hi,lo];}
-function rowCount(){return Math.max(1,Math.ceil(S.height*12/tileWH()[1]));}
-function colsCount(){return Math.max(1,Math.ceil(S.len*12/tileWH()[0]));}
-function leftRows(){return Math.max(1,Math.ceil(S.leftH*12/tileWH()[1]));}
-function leftCols(){return Math.max(1,Math.ceil(S.leftLen*12/tileWH()[0]));}
+function rowCount(){return Math.max(1,Math.min(20,Math.ceil(Math.min(S.height||2,10)*12/tileWH()[1])));}
+function colsCount(){return Math.max(1,Math.min(60,Math.ceil(Math.min(S.len||10,50)*12/tileWH()[0])));}
+function leftRows(){return Math.max(1,Math.min(20,Math.ceil(Math.min(S.leftH||2,10)*12/tileWH()[1])));}
+function leftCols(){return Math.max(1,Math.min(60,Math.ceil(Math.min(S.leftLen||8,50)*12/tileWH()[0])));}
 function rightRows(){return Math.max(1,Math.ceil(S.rightH*12/tileWH()[1]));}
 function rightCols(){return Math.max(1,Math.ceil(S.rightLen*12/tileWH()[0]));}
 function syncRows(){const n=rowCount(); while(S.rows.length<n)S.rows.push('Light'); S.rows=S.rows.slice(0,n);}
@@ -1722,40 +1708,53 @@ const KITCHEN_BG_SRC="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAU
 let _kBgImg=null;
 function getKitchenBg(){if(!_kBgImg){_kBgImg=new Image(); _kBgImg.onload=()=>{try{draw();}catch(e){}}; _kBgImg.src=KITCHEN_BG_SRC;} return _kBgImg;}
 function clipPoly(c,pts){c.beginPath(); c.moveTo(pts[0].x,pts[0].y); for(let i=1;i<pts.length;i++)c.lineTo(pts[i].x,pts[i].y); c.closePath(); c.clip();}
-function draw(){const cv=el('k2Canvas'); if(!cv)return; const c=cv.getContext('2d'); const W=1000, H=962; if(el('k2LeftLen'))S.leftLen=+el('k2LeftLen').value||8; if(el('k2LeftH'))S.leftH=+el('k2LeftH').value||2; if(el('k2RightLen'))S.rightLen=+el('k2RightLen').value||8; if(el('k2RightH'))S.rightH=+el('k2RightH').value||2; syncCells(); syncLeft(); syncRight(); renderRows(); renderGrid(); renderLeftGrid(); renderRightGrid(); renderLibrary(); if(el('k2Rates')&&!el('k2Rates').innerHTML)renderRates();
+function draw(){const cv=el('k2Canvas'); if(!cv)return;
+  const _cl=(id,mn,mx,df)=>{const e=el(id); if(!e)return df; let v=parseFloat(String(e.value).replace(/[^0-9.]/g,'')); if(!isFinite(v))return df; v=Math.max(mn,Math.min(mx,v)); if(String(e.value)!==String(v))e.value=v; return v;};
+  try{S.len=_cl('k2Len',1,50,10);}catch(e){}
+  try{const _hh=_cl('k2CustomH',0.5,10,2); S.height=_hh; const _hs=el('k2Height'); if(_hs)_hs.value=_hh;}catch(e){}
+  try{S.leftLen=_cl('k2LeftLen',1,50,8); S.leftH=_cl('k2LeftH',0.5,10,2); S.rightLen=_cl('k2RightLen',1,50,8); S.rightH=_cl('k2RightH',0.5,10,2);}catch(e){}
+  try{S.waste=_cl('k2Waste',0,50,5);}catch(e){}
+  const c=cv.getContext('2d'); const W=1000, H=962; syncCells(); syncLeft(); syncRight(); renderRows(); renderGrid(); renderLeftGrid(); renderRightGrid(); renderLibrary(); if(el('k2Rates')&&!el('k2Rates').innerHTML)renderRates();
 c.save(); c.clearRect(0,0,W,H); c.translate(W/2,H/2); c.scale(S.zoom,S.zoom); c.translate(-W/2,-H/2);
 const bg=getKitchenBg();
 if(bg&&bg.complete){c.drawImage(bg,0,0,W,H);} else {c.fillStyle='#efe9dd'; c.fillRect(0,0,W,H);}
 const lerp=(a,b,t)=>a+(b-a)*t;
-// 1. BACK WALL (exact black-diamond backsplash zone)
+// 1. BACK WALL - BUILD-v37: Height ke saath cabinet upar/neeche. bsH=55xHeight, neeche line 467 FIXED.
 const n=S.rows.length, cols=colsCount();
-const bsX=200, bsY=357, bsW=614, bsH=110;
+const bsH=Math.max(55,Math.min(320,55*(S.height||2)));
+const bsY=467-bsH, bsX=200, bsW=614;
+const _delta=bsH-110;
+if(_delta!==0 && bg && bg.complete){ try{ c.save(); c.beginPath(); c.rect(200,Math.min(110,110-_delta),614,260+Math.abs(_delta)); c.clip(); c.drawImage(bg, 200,110,614,250, 200,110-_delta,614,250); c.restore(); }catch(e){} }
 c.save();
-clipPoly(c,[{x:200,y:357},{x:814,y:357},{x:814,y:467},{x:200,y:467}]);
+clipPoly(c,[{x:200,y:bsY},{x:814,y:bsY},{x:814,y:467},{x:200,y:467}]);
 const rh=bsH/n, cw=bsW/cols;
 for(let i=0;i<n;i++){const y=bsY+bsH-(i+1)*rh; for(let k=0;k<cols;k++){const des=S.cells[i][k]||S.rows[i]; const photoUrl=S.cellPhotos['C'+i+'_'+k]||S.photos[des]||''; const A={x:bsX+k*cw,y:y}, B={x:bsX+(k+1)*cw,y:y}, C={x:bsX+(k+1)*cw,y:y+rh}, D={x:bsX+k*cw,y:y+rh}; quad(c,A,B,C,D,des,photoUrl);}}
 const bSh=c.createLinearGradient(0,bsY,0,bsY+26); bSh.addColorStop(0,'rgba(0,0,0,0.24)'); bSh.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=bSh; c.fillRect(bsX,bsY,bsW,26);
 c.restore();
-// 2. LEFT WALL (notched around window sill & upper cabinet)
+// 2. LEFT WALL - BUILD-v37: Left Height ke saath cabinet upar/neeche. Neeche line FIXED.
 if(el('k2LeftOn').value=='1'){
+  const _dL=55*((S.leftH||2)-2);
+  if(_dL!==0 && bg && bg.complete){ try{ c.save(); c.beginPath(); c.rect(0,Math.min(100,100-_dL),200,280+Math.abs(_dL)); c.clip(); c.drawImage(bg, 0,100,200,260, 0,100-_dL,200,260); c.restore(); }catch(e){} }
   c.save();
-  clipPoly(c,[{x:0,y:430},{x:153,y:421},{x:153,y:357},{x:200,y:357},{x:200,y:467},{x:0,y:517}]);
-  const TL={x:0,y:347}, TR={x:200,y:357}, BR={x:200,y:467}, BL={x:0,y:517};
+  clipPoly(c,[{x:0,y:430-_dL},{x:153,y:421-_dL},{x:153,y:357-_dL},{x:200,y:357-_dL},{x:200,y:467},{x:0,y:517}]);
+  const TL={x:0,y:347-_dL}, TR={x:200,y:357-_dL}, BR={x:200,y:467}, BL={x:0,y:517};
   const pt=(u,v)=>{const tx=lerp(TL.x,TR.x,u), ty=lerp(TL.y,TR.y,u), bx=lerp(BL.x,BR.x,u), by=lerp(BL.y,BR.y,u); return {x:lerp(tx,bx,v), y:lerp(ty,by,v)};};
   const ln=leftRows(), lc=leftCols();
   for(let i=0;i<ln;i++)for(let k=0;k<lc;k++){const des=S.leftCells[i][k]||'Light'; const v0=1-(i+1)/ln, v1=1-i/ln, u0=k/lc, u1=(k+1)/lc; quad(c,pt(u0,v0),pt(u1,v0),pt(u1,v1),pt(u0,v1),des,S.leftPhotos['L'+i+'_'+k]||S.photos[des]||'');}
-  const lSh=c.createLinearGradient(0,357,0,460); lSh.addColorStop(0,'rgba(0,0,0,0.18)'); lSh.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=lSh; c.fillRect(0,357,200,160);
+  const lSh=c.createLinearGradient(0,357-_dL,0,460); lSh.addColorStop(0,'rgba(0,0,0,0.18)'); lSh.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=lSh; c.fillRect(0,357-_dL,200,160);
   c.restore();
 }
-// 3. RIGHT WALL (exact black-diamond backsplash zone)
+// 3. RIGHT WALL - BUILD-v37: Right Height ke saath cabinet upar/neeche. Neeche line FIXED.
 if(el('k2RightOn')&&el('k2RightOn').value=='1'){
+  const _dR=55*((S.rightH||2)-2);
+  if(_dR!==0 && bg && bg.complete){ try{ c.save(); c.beginPath(); c.rect(814,Math.min(100,100-_dR),186,280+Math.abs(_dR)); c.clip(); c.drawImage(bg, 814,100,186,260, 814,100-_dR,186,260); c.restore(); }catch(e){} }
   c.save();
-  clipPoly(c,[{x:814,y:357},{x:1000,y:344},{x:1000,y:514},{x:814,y:467}]);
-  const RTL={x:814,y:357}, RTR={x:1000,y:344}, RBR={x:1000,y:514}, RBL={x:814,y:467};
+  clipPoly(c,[{x:814,y:357-_dR},{x:1000,y:344-_dR},{x:1000,y:514},{x:814,y:467}]);
+  const RTL={x:814,y:357-_dR}, RTR={x:1000,y:344-_dR}, RBR={x:1000,y:514}, RBL={x:814,y:467};
   const rpt=(u,v)=>{const tx=lerp(RTL.x,RTR.x,u), ty=lerp(RTL.y,RTR.y,u), bx=lerp(RBL.x,RBR.x,u), by=lerp(RBL.y,RBR.y,u); return {x:lerp(tx,bx,v), y:lerp(ty,by,v)};};
   const rn=rightRows(), rc=rightCols();
   for(let i=0;i<rn;i++)for(let k=0;k<rc;k++){const des=S.rightCells[i][k]||'Light'; const v0=1-(i+1)/rn, v1=1-i/rn, u0=k/rc, u1=(k+1)/rc; quad(c,rpt(u0,v0),rpt(u1,v0),rpt(u1,v1),rpt(u0,v1),des,S.rightPhotos['R'+i+'_'+k]||S.photos[des]||'');}
-  const rSh=c.createLinearGradient(814,344,814,410); rSh.addColorStop(0,'rgba(0,0,0,0.2)'); rSh.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=rSh; c.fillRect(814,344,186,170);
+  const rSh=c.createLinearGradient(814,344-_dR,814,410); rSh.addColorStop(0,'rgba(0,0,0,0.2)'); rSh.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=rSh; c.fillRect(814,344-_dR,186,170);
   c.restore();
 }
 drawSlab(c,bg);
@@ -1788,120 +1787,58 @@ window.addEventListener('load',()=>{ try{K2.draw();}catch(e){} });
 </script>
 
 <script>
-/* ===== 🔍 K2 ZOOM - Mobile (pinch) + Computer (Ctrl+Wheel / drag) ===== */
-const K2Zoom=(()=>{
-  let z=1, tx=0, ty=0, lastDist=0, lastX=0, lastY=0, dragging=false, moved=false;
-  const wrap=()=>document.getElementById('k2ZoomWrap');
-  const cv=()=>document.getElementById('k2Canvas');
-  const val=()=>document.getElementById('k2ZoomVal');
-  function apply(){ const c=cv(); if(!c)return; c.style.transform=`translate(${tx}px,${ty}px) scale(${z})`; if(val())val().textContent=Math.round(z*100)+'%'; }
-  function setZoom(nz,cx,cy){ const w=wrap(); nz=Math.max(0.5,Math.min(4,nz)); if(cx!=null&&w){ const r=w.getBoundingClientRect(); const px=cx-r.left, py=cy-r.top; tx=px-(px-tx)*(nz/z); ty=py-(py-ty)*(nz/z); } z=nz; apply(); }
-  function init(){
-    const w=wrap(), c=cv(); if(!w||!c||w.dataset.zoomOn)return; w.dataset.zoomOn='1';
-    // Computer: Ctrl + Wheel = zoom, normal wheel = scroll
-    w.addEventListener('wheel',e=>{ if(!e.ctrlKey&&!e.metaKey)return; e.preventDefault(); setZoom(z*(e.deltaY<0?1.12:0.9), e.clientX, e.clientY); },{passive:false});
-    // Computer: drag se pan (sirf zoom hone par, click se tile select na toote is liye drag ke baad click rokte hain)
-    w.addEventListener('mousedown',e=>{ dragging=true; moved=false; lastX=e.clientX; lastY=e.clientY; });
-    window.addEventListener('mousemove',e=>{ if(!dragging)return; const dx=e.clientX-lastX, dy=e.clientY-lastY; if(Math.abs(dx)+Math.abs(dy)>4)moved=true; tx+=dx; ty+=dy; lastX=e.clientX; lastY=e.clientY; apply(); });
-    window.addEventListener('mouseup',()=>{ dragging=false; if(moved){ setTimeout(()=>moved=false,50); } });
-    c.addEventListener('click',e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); } }, true);
-    // Mobile: 2 ungli pinch zoom + 1 ungli drag pan
-    w.addEventListener('touchstart',e=>{ if(e.touches.length===2){ lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); } else if(e.touches.length===1){ lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; } },{passive:true});
-    w.addEventListener('touchmove',e=>{
-      if(e.touches.length===2){ e.preventDefault(); const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX, e.touches[0].clientY-e.touches[1].clientY); if(lastDist>0){ const cx=(e.touches[0].clientX+e.touches[1].clientX)/2, cy=(e.touches[0].clientY+e.touches[1].clientY)/2; setZoom(z*(d/lastDist), cx, cy); } lastDist=d; }
-      else if(e.touches.length===1 && z>1){ e.preventDefault(); const dx=e.touches[0].clientX-lastX, dy=e.touches[0].clientY-lastY; tx+=dx; ty+=dy; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY; apply(); }
-    },{passive:false});
-    // Double-click / double-tap = 100%
-    w.addEventListener('dblclick',()=>reset());
-  }
-  function reset(){ z=1; tx=0; ty=0; apply(); }
-  function full(){ const w=wrap(); if(!w)return; if(document.fullscreenElement)document.exitFullscreen(); else (w.requestFullscreen&&w.requestFullscreen()); }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
-  // Kitchen tab khulne par bhi init (canvas tab me hidden hota hai)
-  window.addEventListener('load',()=>setTimeout(init,500));
-  return {in(){setZoom(z*1.25)}, out(){setZoom(z/1.25)}, reset, full, set:setZoom};
+/* BUILD-v37: Kitchen Guard + Zoom + SW v37 */
+(function(){
+  const LIMITS={k2Len:[1,50,10,'Back Wall Lambai'],k2CustomH:[0.5,10,2,'Back Wall Unchai'],k2LeftLen:[1,50,8,'Left Wall Lambai'],k2LeftH:[0.5,10,2,'Left Wall Unchai'],k2RightLen:[1,50,8,'Right Wall Lambai'],k2RightH:[0.5,10,2,'Right Wall Unchai'],k2Waste:[0,50,5,'Wastage %']};
+  let alertOpen=false;
+  function showAlert(m){ if(alertOpen)return; alertOpen=true; setTimeout(()=>{alert(m); alertOpen=false;},10); }
+  Object.keys(LIMITS).forEach(id=>{
+    const el=document.getElementById(id); if(!el)return; const L=LIMITS[id];
+    el.addEventListener('input',function(){
+      let s=String(el.value).replace(/[^0-9.]/g,''); const ps=s.split('.'); if(ps.length>2)s=ps[0]+'.'+ps.slice(1).join('');
+      if(s!==el.value) el.value=s;
+      if(s===''||s==='.')return;
+      const v=parseFloat(s);
+      if(!isFinite(v)||v<L[0]||v>L[1]){ const bad=el.value; el.value=''; showAlert('⚠️ '+L[3]+' me "'+bad+'" galat hai!\nSirf '+L[0]+' se '+L[1]+' tak likhein.\nYe box khaali kar diya hai - sahi number dobara likhein.'); }
+    },true);
+  });
+  const K2Zoom2=(()=>{ let z=1,tx=0,ty=0,lastDist=0,lastX=0,lastY=0,dragging=false,moved=false;
+    const wrap=()=>document.getElementById('k2ZoomWrap'), cv=()=>document.getElementById('k2Canvas'), val=()=>document.getElementById('k2ZoomVal');
+    function apply(){const c=cv(); if(!c)return; c.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')'; if(val())val().textContent=Math.round(z*100)+'%';}
+    function setZoom(nz,cx,cy){const w=wrap(); nz=Math.max(0.5,Math.min(4,nz)); if(cx!=null&&w){const r=w.getBoundingClientRect(); const px=cx-r.left,py=cy-r.top; tx=px-(px-tx)*(nz/z); ty=py-(py-ty)*(nz/z);} z=nz; apply();}
+    function init(){const w=wrap(),c=cv(); if(!w||!c||w.dataset.zoomOn)return; w.dataset.zoomOn='1';
+      w.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return; e.preventDefault(); setZoom(z*(e.deltaY<0?1.12:0.9),e.clientX,e.clientY);},{passive:false});
+      w.addEventListener('mousedown',e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;});
+      window.addEventListener('mousemove',e=>{if(!dragging)return; const dx=e.clientX-lastX,dy=e.clientY-lastY; if(Math.abs(dx)+Math.abs(dy)>4)moved=true; tx+=dx;ty+=dy;lastX=e.clientX;lastY=e.clientY;apply();});
+      window.addEventListener('mouseup',()=>{dragging=false; setTimeout(()=>moved=false,50);});
+      c.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();}},true);
+      w.addEventListener('touchstart',e=>{if(e.touches.length===2){lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}else if(e.touches.length===1){lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;}},{passive:true});
+      w.addEventListener('touchmove',e=>{if(e.touches.length===2){e.preventDefault(); const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); if(lastDist>0){const cx=(e.touches[0].clientX+e.touches[1].clientX)/2,cy=(e.touches[0].clientY+e.touches[1].clientY)/2; setZoom(z*(d/lastDist),cx,cy);} lastDist=d;} else if(e.touches.length===1&&z>1){e.preventDefault(); const dx=e.touches[0].clientX-lastX,dy=e.touches[0].clientY-lastY; tx+=dx;ty+=dy;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;apply();}},{passive:false});
+      w.addEventListener('dblclick',()=>{z=1;tx=0;ty=0;apply();});
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+    window.addEventListener('load',()=>setTimeout(init,500));
+    return {in(){setZoom(z*1.25)},out(){setZoom(z/1.25)},reset(){z=1;tx=0;ty=0;apply();},full(){const w=wrap(); if(!w)return; if(document.fullscreenElement)document.exitFullscreen(); else w.requestFullscreen&&w.requestFullscreen();}};
+  })();
+  window.K2Zoom=K2Zoom2;
 })();
 </script>
-
 <script>
-/* ===== 🛡️ KITCHEN PEMAAISH GUARD - Hang rokne wala =====
-   Wajah: pemaish box me 9999 / 0 / ulta number likhne par diagram hazaron tiles banane lagta tha, is liye app hang hoti thi.
-   Ab: galat number likhte hi alert + wo box khaali, diagram purane sahi number par hi rahega. */
-(function(){
-  const LIMITS={
-    k2Len:{min:1,max:50,def:10,label:'Back Wall Lambai'},
-    k2CustomH:{min:0.5,max:10,def:2,label:'Back Wall Unchai'},
-    k2LeftLen:{min:1,max:50,def:8,label:'Left Wall Lambai'},
-    k2LeftH:{min:0.5,max:10,def:2,label:'Left Wall Unchai'},
-    k2RightLen:{min:1,max:50,def:8,label:'Right Wall Lambai'},
-    k2RightH:{min:0.5,max:10,def:2,label:'Right Wall Unchai'},
-    k2Waste:{min:0,max:50,def:5,label:'Wastage %'}
-  };
-  let alertOpen=false;
-  function showAlert(msg){ if(alertOpen)return; alertOpen=true; setTimeout(()=>{ alert(msg); alertOpen=false; },10); }
-  function cleanNumber(raw){
-    if(raw==null) return '';
-    let s=String(raw).replace(/[^0-9.]/g,''); // word / letter / - / + sab hata do
-    const parts=s.split('.'); if(parts.length>2) s=parts[0]+'.'+parts.slice(1).join('');
-    return s;
-  }
-  function guardInput(el){
-    const id=el.id, L=LIMITS[id]; if(!L) return;
-    const raw=el.value;
-    const cleaned=cleanNumber(raw);
-    if(cleaned!==raw){ el.value=cleaned; } // galat word foran remove
-    if(cleaned===''||cleaned==='.') return; // likhte waqt khaali rehne do, hang nahi
-    const v=parseFloat(cleaned);
-    if(!isFinite(v) || v<L.min || v>L.max){
-      const bad=el.value;
-      el.value=''; // hang karne wala word/number foran remove
-      // S me purana sahi number wapas rakho taake diagram na bigre
-      try{
-        if(window.K2 && K2.draw){ /* K2 apni S se dobara draw karega, khaali box ko ignore karega */ }
-      }catch(e){}
-      showAlert('⚠️ '+L.label+' me "'+bad+'" galat hai!\n\nSirf '+L.min+' se '+L.max+' ft tak likhein.\nYe box khaali kar diya hai — sahi number dobara likhein.');
-      return false;
-    }
-    return true;
-  }
-  // Har pemaish box par guard lagao - capture phase me, K2.draw() se PEHLE roko
-  Object.keys(LIMITS).forEach(id=>{
-    const el=document.getElementById(id); if(!el) return;
-    el.addEventListener('input',function(e){
-      if(!guardInput(el)){ e.stopImmediatePropagation(); e.preventDefault(); }
-    }, true); // capture = K2 ke oninput se pehle chalega
-    el.addEventListener('change',function(){ guardInput(el); }, true);
-    el.addEventListener('paste',function(){ setTimeout(()=>guardInput(el),0); });
-  });
-  // K2.draw() ko debounce + hang-watchdog: agar draw 1 sec se zyada le to alert + dobara na chalao
-  let drawTimer=null, drawing=false, lastDraw=0;
-  function wrapDraw(){
-    try{
-      if(!window.K2 || !K2.draw) return;
-      const orig=K2.draw;
-      K2.draw=function(){
-        const now=Date.now();
-        if(drawing) return; // pehla draw chal raha hai to doosra stack mat karo
-        if(now-lastDraw<120) { // bahut tez tez typing = 120ms debounce
-          clearTimeout(drawTimer);
-          drawTimer=setTimeout(()=>K2.draw(),150);
-          return;
-        }
-        lastDraw=now; drawing=true;
-        const t0=performance.now();
-        try{ orig.apply(this,arguments); }finally{
-          const took=performance.now()-t0; drawing=false;
-          if(took>1000){
-            showAlert('⚠️ Ye pemaish app ke liye bahut bhari thi, is liye diagram dobara nahi banaya.\nChhota number likhein (Lambai max 50 ft, Unchai max 10 ft).');
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js?v=37").then(reg=>{
+      reg.addEventListener("updatefound",()=>{
+        const nw=reg.installing; if(!nw)return;
+        nw.addEventListener("statechange",()=>{
+          if(nw.state==="installed" && navigator.serviceWorker.controller){
+            if(!sessionStorage.getItem("tc-reloaded-v37")){sessionStorage.setItem("tc-reloaded-v37","1"); location.reload();}
           }
-        }
-      };
-    }catch(e){}
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(wrapDraw,600));
-  else setTimeout(wrapDraw,600);
-  window.addEventListener('load',()=>setTimeout(wrapDraw,1200));
-})();
+        });
+      });
+      setInterval(()=>{try{reg.update()}catch(e){}}, 60*1000);
+    }).catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>
