@@ -173,7 +173,7 @@ button.bond{background:var(--ac2)}
 <!-- KITCHEN TAB -->
 <div id="tab-kitchen" class="tab-content"><div class="card" id="k2Card"><h2>🍳 Kitchen Diagram — L-Shape + Har Tile Alag</h2>
 <div class="note"><b>Washroom jaisa:</b> uper Kitchen ka diagram, neeche height. <b>Back Wall + Left Wall + Right Wall + Floor</b> — sab alag alag. Left / Right Cabinet ki <b>neeche wali line bilkul Floor ki line par</b> hai.</div>
-<div class="row"><div><label>Back Wall Lambai (ft)</label><input type="number" id="k2Len" value="10" oninput="K2.draw()"></div><div><label>Back Wall Unchai — dropdown</label><select id="k2Height" onchange="K2.setH(this.value)"><option value="1">1 ft</option><option value="1.5">1.5 ft</option><option value="2" selected>2 ft</option><option value="2.5">2.5 ft</option><option value="3">3 ft</option><option value="4">4 ft</option><option value="5">5 ft</option><option value="6">6 ft</option><option value="8">Full (8 ft)</option></select></div><div><label>Back Wall Unchai — Custom box (yahan likhein)</label><input type="number" id="k2CustomH" step="0.5" value="2" oninput="K2.setH(this.value)"></div></div>
+<div class="row"><div><label>Back Wall Lambai (ft)</label><input type="number" id="k2Len" value="10" oninput="K2.draw()"></div><div><label>Back Wall Unchai (ft) — yahan khud likhein</label><input type="text" inputmode="decimal" id="k2Height" value="2" oninput="K2.setH(this.value)"></div><div style="display:none"><label>Back Wall Unchai — Custom box (yahan likhein)</label><input type="number" id="k2CustomH" step="0.5" value="2" oninput="K2.setH(this.value)"></div></div>
 <div class="row"><div><label>Tile Size</label><select id="k2Size" onchange="K2.draw()"><option value="12x12">12×12</option><option value="12x18">12×18</option><option value="12x24" selected>12×24</option><option value="24x24">24×24</option><option value="24x48">24×48</option></select></div><div><label>Tile ka Rukh</label><select id="k2Orient" onchange="K2.draw()"><option value="leti">↔ Leti (Horizontal)</option><option value="khari">↕ Khari (Vertical)</option></select></div><div><label>Pattern</label><select id="k2Pat" onchange="K2.draw()"><option value="straight">Straight</option><option value="brick">Brick</option></select></div><div><label>Floor Tile (design)</label><select id="k2Floor" onchange="K2.draw()"><option>Light</option><option>Dark</option><option>Motif</option><option>White Marble</option><option>Custom</option></select></div></div>
 <div class="row"><div><label>Grout Color</label><select id="k2Grout" onchange="K2.draw()"><option value="#ffffff">White</option><option value="#9e9e9e" selected>Grey</option><option value="#111111">Black</option></select></div><div><label for="k2Slab">Marble Top</label><select id="k2Slab" onchange="K2.setSlab(this.value)"><option>White Marble</option><option>Black Granite</option><option value="Color">Apna Rang</option><option value="Photo">Apni Photo</option></select></div><div><label>Zoom</label><div style="display:flex;gap:6px"><button class="g" onclick="K2.zoom(1.2)">＋</button><button class="g" onclick="K2.zoom(0.85)">−</button><button class="g" onclick="K2.zoom(1)">100%</button></div></div></div>
 <h2 style="margin-top:12px">Marble Top — Rang / Apni Photo</h2>
@@ -1672,7 +1672,7 @@ function openCell(i,k){syncCells(); openCellPicker(i,k,false);}
 function openLeft(i,k){syncLeft(); openCellPicker(i,k,true);}
 function openRight(i,k){syncRight(); openCellPicker(i,k,'right');}
 function setRow(i,v){S.rows[i]=v; syncCells(); S.cells[i]=S.cells[i].map(()=>v); S.cells[i].forEach((_,k)=>{S.cellPhotos['C'+i+'_'+k]='';}); save(); renderGrid(); draw();}
-function setH(v){S.height=+v||2; el('k2CustomH').value=S.height; el('k2Height').value=S.height; renderRows(); renderGrid(); renderLeftGrid(); renderRightGrid(); save(); draw();}
+function setH(v){S.height=+v||2; el('k2CustomH').value=v; el('k2Height').value=v; renderRows(); renderGrid(); renderLeftGrid(); renderRightGrid(); save(); draw();}
 function preset(kind){syncRows(); if(kind=='light')S.rows=S.rows.map(()=> 'Light'); if(kind=='motif')S.rows=S.rows.map((_,i)=> i==Math.floor(S.rows.length/2)?'Motif':'Light'); if(kind=='checker')S.rows=S.rows.map((_,i)=> i%2?'Dark':'Light'); if(kind=='zigzag')S.rows=S.rows.map((_,i)=> i%3==1?'Motif':(i%3==2?'Dark':'Light')); syncCells(); S.cells=S.cells.map((row,i)=>row.map(()=>S.rows[i])); S.cellPhotos={}; renderRows(); renderGrid(); save(); draw();}
 function syncSlabControls(){el('k2Slab').value=S.slab||'White Marble'; el('k2SlabColor').value=S.slabColor||'#fdfdfb'; const pv=el('k2PrevSlab'); const url=S.photos.Slab||''; pv.src=url; pv.style.display=url?'block':'none';}
 function setSlab(value){if(value==='Photo'&&!S.photos.Slab){syncSlabControls(); el('k2SlabPhoto').click(); return;} S.slab=value; syncSlabControls(); save(); draw();}
@@ -1737,7 +1737,7 @@ function clipPoly(c,pts){c.beginPath(); c.moveTo(pts[0].x,pts[0].y); for(let i=1
 function draw(){const cv=el('k2Canvas'); if(!cv)return;
   const _cl=(id,mn,mx,df)=>{const e=el(id); if(!e)return df; let v=parseFloat(String(e.value).replace(/[^0-9.]/g,'')); if(!isFinite(v))return df; v=Math.max(mn,Math.min(mx,v)); if(String(e.value)!==String(v))e.value=v; return v;};
   try{S.len=_cl('k2Len',1,50,10);}catch(e){}
-  try{const _hh=_cl('k2CustomH',0.5,10,2); S.height=_hh; const _hs=el('k2Height'); if(_hs)_hs.value=_hh;}catch(e){}
+  try{const _hr=parseFloat(String(el('k2Height').value).replace(/[^0-9.]/g,'')); const _hh=isFinite(_hr)?Math.max(0.5,Math.min(10,_hr)):2; S.height=_hh;}catch(e){}
   try{S.leftLen=_cl('k2LeftLen',1,50,8); S.leftH=_cl('k2LeftH',0.5,10,2); S.rightLen=_cl('k2RightLen',1,50,8); S.rightH=_cl('k2RightH',0.5,10,2);}catch(e){}
   try{S.waste=_cl('k2Waste',0,50,5);}catch(e){}
   try{S.floorLen=_cl('k2FloorLen',1,50,S.len||10); S.floorWid=_cl('k2FloorWid',1,50,8);}catch(e){}
@@ -1810,7 +1810,7 @@ function reset(skipConfirm){if(!skipConfirm && !confirm('Kitchen ka SAB kuch saa
   ['Light','Dark','Motif','White Marble','Custom','Floor'].forEach(k=>{S.rates[k]={...DEF_RATE};});
   try{localStorage.removeItem('tilemart_k2');localStorage.removeItem('tilemart_kitchen');}catch(e){}
   const _set=(id,v)=>{const e=el(id); if(e)e.value=v;};
-  _set('k2Len',''); _set('k2Height',2); _set('k2CustomH','');
+  _set('k2Len',''); _set('k2Height',''); _set('k2CustomH','');
   _set('k2LeftLen',''); _set('k2LeftH',''); _set('k2RightLen',''); _set('k2RightH','');
   _set('k2RightCab','1'); _set('k2RightOn','1'); _set('k2LeftOn','1');
   _set('k2Waste',''); _set('k2FloorLen',''); _set('k2FloorWid','');
@@ -1866,7 +1866,7 @@ function clearTab(tab){
 <script>
 /* BUILD-v42: Kitchen Guard + Zoom + SW v42 */
 (function(){
-  const LIMITS={k2Len:[1,50,10,'Back Wall Lambai'],k2CustomH:[0.5,10,2,'Back Wall Unchai'],k2LeftLen:[1,50,8,'Left Wall Lambai'],k2LeftH:[0.5,10,2,'Left Wall Unchai'],k2RightLen:[1,50,8,'Right Wall Lambai'],k2RightH:[0.5,10,2,'Right Wall Unchai'],k2FloorLen:[1,50,10,'Floor Lambai'],k2FloorWid:[1,50,8,'Floor Chorai'],k2Waste:[0,50,5,'Wastage %']};
+  const LIMITS={k2Len:[1,50,10,'Back Wall Lambai'],k2CustomH:[0.5,10,2,'Back Wall Unchai'],k2Height:[0.5,10,2,'Back Wall Unchai'],k2LeftLen:[1,50,8,'Left Wall Lambai'],k2LeftH:[0.5,10,2,'Left Wall Unchai'],k2RightLen:[1,50,8,'Right Wall Lambai'],k2RightH:[0.5,10,2,'Right Wall Unchai'],k2FloorLen:[1,50,10,'Floor Lambai'],k2FloorWid:[1,50,8,'Floor Chorai'],k2Waste:[0,50,5,'Wastage %']};
   let alertOpen=false;
   function showAlert(m){ if(alertOpen)return; alertOpen=true; setTimeout(()=>{alert(m); alertOpen=false;},10); }
   Object.keys(LIMITS).forEach(id=>{
