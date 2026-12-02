@@ -21,26 +21,6 @@ table{max-width:100%;display:block;overflow-x:auto}
 canvas{max-width:100%;height:auto;display:block}
 img{max-width:100%;height:auto}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:12px;width:100%;max-width:680px;margin:auto}
-/* Responsive Mobile/Tablet/Desktop */
-@media(min-width:721px) and (max-width:1023px){body{max-width:860px;padding:16px}}
-@media(min-width:1024px){body{max-width:1180px;padding:20px 24px} h1{font-size:26px} .navbar{position:sticky;top:8px;z-index:50} #tab-tiles.active,#tab-wash.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} #tab-tiles.active .card,#tab-wash.active .card{margin-bottom:0} #tab-kitchen.active .kd-zoom{max-height:640px}}
-@media(max-width:480px){.row{flex-wrap:wrap}.row>div{flex-basis:45%} input,select{font-size:16px} button{padding:12px 10px} .navbar{overflow-x:auto;flex-wrap:nowrap} .navbar .tab-btn{flex:0 0 auto;white-space:nowrap}}
-/* Meta-AI jesa Chat Board */
-.ai-msg{padding:10px 12px;border-radius:14px;margin-bottom:8px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-width:92%}
-.ai-user{background:var(--ac);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
-.ai-bot{background:var(--bg);border:1px solid var(--bd);border-bottom-left-radius:4px}
-.ai-code{background:#111;color:#e8e8e8;border-radius:8px;padding:10px;overflow-x:auto;font-family:monospace;font-size:12.5px;white-space:pre-wrap;margin:8px 0}
-.ai-chip{padding:6px 10px;border:1px solid var(--bd);border-radius:20px;background:transparent;color:var(--tx);font-size:12px;cursor:pointer}
-.ai-board{display:flex;flex-direction:column;gap:8px}
-#aiMsgs{display:flex;flex-direction:column;max-height:460px;overflow-y:auto;padding:6px;background:var(--bg);border:1px solid var(--bd);border-radius:12px}
-.ai-inputbar{display:flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:24px;padding:6px 6px 6px 12px}
-.ai-inputbar input{border:0;background:transparent;outline:none;padding:8px 0}
-.ai-attach{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--tx);font-size:18px;cursor:pointer;flex:0 0 auto}
-.ai-send{border-radius:50%;width:40px;height:40px;padding:0;flex:0 0 auto}
-.ai-filechip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 8px;font-size:12px;max-width:220px}
-.ai-filechip img{width:32px;height:32px;object-fit:cover;border-radius:6px}
-.ai-filechip button{background:none;color:#e11d48;border:0;padding:0 2px;font-size:14px}
-
 /* --- Responsive: Mobile / Tablet / Desktop --- */
 @media(min-width:721px) and (max-width:1023px){body{max-width:860px;padding:16px}}
 @media(min-width:1024px){body{max-width:1180px;padding:20px 24px} h1{font-size:26px} .navbar{position:sticky;top:8px;z-index:50} #tab-tiles.active,#tab-wash.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} #tab-tiles.active .card,#tab-wash.active .card{margin-bottom:0} #tab-kitchen.active .kd-zoom{max-height:640px}}
@@ -85,13 +65,13 @@ button.bond{background:var(--ac2)}
 </style>
 </head>
 <body>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><h1 id="appTitle" style="margin:6px 0 12px">🧱 Tile Business Calculator</h1><button onclick="freshStart(true)" style="white-space:nowrap;background:#b4501e;color:#fff">🔄 Naya Hisaab</button><button id="settingBtn" onclick="openSettings()" style="white-space:nowrap;display:none">⚙️ Setting</button><button id="aiBtn" onclick="toggleAIChat()" style="white-space:nowrap;background:#7c3aed;color:#fff;display:none">🤖 AI Chat</button><button id="aiBtn" onclick="toggleAIChat()" style="white-space:nowrap;background:#7c3aed;color:#fff;display:none">🤖 AI Chat</button><button id="adminBtn" onclick="openAdmin()" style="white-space:nowrap;background:#1d1d1b;color:#fff;display:none">🔐 Admin</button><span id="adminState" style="font-size:11px;color:var(--mu)"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><h1 id="appTitle" style="margin:6px 0 12px">🧱 Tile Business Calculator</h1><button onclick="freshStart(true)" style="white-space:nowrap;background:#b4501e;color:#fff">🔄 Naya Hisaab</button><button id="settingBtn" onclick="openSettings()" style="white-space:nowrap;display:none">⚙️ Setting</button><button id="aiBtn" onclick="toggleAIChat()" style="white-space:nowrap;background:#7c3aed;color:#fff;display:none">🤖 AI Chat</button><button id="adminBtn" onclick="openAdmin()" style="white-space:nowrap;background:#1d1d1b;color:#fff">🔐 Admin</button><span id="adminState" style="font-size:11px;color:var(--mu)"></span></div>
 
 <div class="navbar">
 <button class="tab-btn active" onclick="switchTab('tiles')">Tiles Calculator</button>
 <button class="tab-btn" onclick="switchTab('bond')">Bond Calculator</button>
 <button class="tab-btn" onclick="switchTab('wash')">🚿 Washroom</button>
-<button id="kBtn" class="tab-btn" onclick="KT.show()">🍳 Kitchen</button><button id="aiTabBtn" class="tab-btn" onclick="switchTab('ai')" style="display:none">🤖 AI Chat</button><button id="aiTabBtn" class="tab-btn" onclick="switchTab('ai')" style="display:none">🤖 AI Chat</button>
+<button id="kBtn" class="tab-btn" onclick="KT.show()">🍳 Kitchen</button><button id="aiTabBtn" class="tab-btn" onclick="switchTab('ai')" style="display:none">🤖 AI Chat</button>
 </div>
 
 
@@ -102,7 +82,6 @@ button.bond{background:var(--ac2)}
 <div class="note">Isi chat me <b>har file</b> attach kar sakte ho — jese mujhe karte ho: <b>Photo / Screenshot, index.html, .txt, .js, .css, .json, PDF</b>. Offline me bhi chalega, Online me zyada detailed jawab dega. Koi API key nahi. Sirf Admin ko dikhega.</div>
 <div class="row" style="margin-top:10px"><div><label>Mode</label><select id="aiMode"><option value="auto">Auto (Online ho to Online, warna Offline)</option><option value="offline">Offline hi rakho</option><option value="online">Online hi try karo</option></select></div>
 <div><label>Kaam kis cheez ka hai?</label><select id="aiTask"><option value="code">Website / App Coding</option><option value="tile">Tile Formula / Hisaab</option><option value="fix">Bug Fix / Error</option><option value="design">Design / UI</option></select></div></div>
-
 <div class="ai-board" style="margin-top:10px">
 <div id="aiMsgs"></div>
 <div id="aiFileChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
@@ -114,7 +93,6 @@ button.bond{background:var(--ac2)}
 <input type="file" id="aiFileInput" multiple accept="image/*,.html,.htm,.txt,.js,.css,.json,.pdf,.md" style="display:none" onchange="handleAIFileSelect(this)">
 <div class="note">📎 <b>+</b> dabao → Photo, Screenshot, index.html, txt, js, css, json ya PDF select karo → phir likho "is file me ye change karo" → Bhejo.</div>
 </div>
-
 <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
 <button class="ai-chip" onclick="askAI('Is app me naya tab add karne ka pura HTML code do, purana code disturb na ho')">➕ Naya Tab</button>
 <button class="ai-chip" onclick="askAI('Tile ka exact formula do: box packing sqm / box me tiles = 1 tile sqm, phir tiles * rate = total, .5 round up')">🧮 Tile Formula</button>
@@ -1015,11 +993,7 @@ function setAdminState(){
   try{
     const u=FB_AUTH&&FB_AUTH.currentUser;
     const el=document.getElementById("adminState");if(el)el.textContent=u?("✅ Admin: "+u.email):"";
-    const b=document.getElementById("adminBtn");if(b)b.textContent=u?"🔓 Admin (Logout)":"🔐 Admin";
-    window.__isAdmin=!!u;
-    var abtn=document.getElementById("aiBtn"); if(abtn) abtn.style.display=u?"":"none";
-    var atab=document.getElementById("aiTabBtn"); if(atab) atab.style.display=u?"":"none";
-    if(!u){ var tc2=document.getElementById("tab-ai"); if(tc2&&tc2.classList.contains("active")){ tc2.classList.remove("active"); var tt2=document.getElementById("tab-tiles"); if(tt2)tt2.classList.add("active"); } }
+    const b=document.getElementById("adminBtn");if(b){b.textContent=u?"🔓 Admin (Logout)":"🔐 Admin"; b.style.display="";}
     window.__isAdmin=!!u;
     const abtn=document.getElementById("aiBtn"); if(abtn) abtn.style.display=u?"":"none";
     const atab=document.getElementById("aiTabBtn"); if(atab) atab.style.display=u?"":"none";
@@ -1068,8 +1042,8 @@ function doAdminLogin(){
   const em=document.getElementById("adEmail").value.trim(),pw=document.getElementById("adPass").value;
   if(!em||!pw){alert("Email aur password likhein.");return;}
   if(!FB_AUTH){alert("Firebase load nahi hua. Internet check karke dobara kholo.");return;}
-  FB_AUTH.signInWithEmailAndPassword(em,pw).then(()=>{setAdminState();document.querySelectorAll('[data-setov]').forEach(e=>e.remove());alert("✅ Admin login ho gaya! Ab ⚙️ Setting khol ke Save karo — wo sab jagah lag jayegi.");openSettings();})
-  .catch(err=>{alert("Login nahi hua: "+(err.message||err.code));});
+  FB_AUTH.signInWithEmailAndPassword(em,pw).then(()=>{setAdminState();document.querySelectorAll('[data-setov]').forEach(e=>e.remove());alert("✅ Admin login ho gaya! Ab 🤖 AI Chat bhi khul gaya hai.");})
+  .catch(err=>{var msg=err.message||err.code||""; if(err.code==='auth/invalid-credential'||err.code==='auth/wrong-password') msg='Email ya Password ghalat hai. Firebase → Authentication → Users me check karo.'; else if(err.code==='auth/user-not-found') msg='Ye email Firebase me Admin user nahi bana hua. Firebase → Authentication → Users me Add User karo.'; else if(err.code==='auth/network-request-failed') msg='Internet nahi hai / Firebase load nahi hua. Internet on karke dobara kholo.'; alert("Login nahi hua: "+msg);});
 }
 // Setting save hote waqt Cloud me bhi bhejo (sirf Admin)
 const _oldSaveSettings=saveSettings;
@@ -1091,8 +1065,8 @@ setAdminState();
 // Admin kholna ho to: App ke Title (upar wala naam) pe 5 dafa jaldi-jaldi tap karo.
 // Ya link ke aakhir me ?admin likh ke kholo: .../Tile-calculator/?admin
 let _titleTaps=[],_adminUnlocked=false;
-function showAdminButtons(){_adminUnlocked=true;try{const s=document.getElementById("settingBtn");if(s)s.style.display="";const a=document.getElementById("adminBtn");if(a)a.style.display="";}catch(e){}}
-function hideAdminButtons(){_adminUnlocked=false;try{const s=document.getElementById("settingBtn");if(s)s.style.display="none";const a=document.getElementById("adminBtn");if(a)a.style.display="none";}catch(e){}}
+function showAdminButtons(){_adminUnlocked=true;try{const s=document.getElementById("settingBtn");if(s)s.style.display="";const a=document.getElementById("adminBtn");if(a)a.style.display="";const ai=document.getElementById("aiBtn");if(ai&&window.__isAdmin)ai.style.display="";}catch(e){}}
+function hideAdminButtons(){_adminUnlocked=false;try{const s=document.getElementById("settingBtn");if(s)s.style.display="none";const ai=document.getElementById("aiBtn");if(ai)ai.style.display="none";const at=document.getElementById("aiTabBtn");if(at)at.style.display="none";}catch(e){} /* adminBtn hamesha visible - login ka rasta band nahi hoga */}
 try{
   document.getElementById("appTitle").style.cursor="pointer";
   document.getElementById("appTitle").addEventListener("click",()=>{
@@ -1814,14 +1788,14 @@ window.addEventListener('load',()=>{ try{K2.draw();}catch(e){} });
 </script>
 
 <script>
-/* ============ 🤖 ADMIN AI CHAT (Free + Offline + Online, No API Key) ============ */
-function toggleAIChat(){ if(!window.__isAdmin){ alert('AI Chat sirf Admin ke liye hai.'); return; } switchTab('ai'); }
+/* ============ 🤖 ADMIN AI CHAT - Meta AI jesa + File Attach + Live Apply + Download ============ */
+window.__aiFiles=[];
+function toggleAIChat(){ if(!window.__isAdmin){ alert('AI Chat sirf Admin ke liye hai. Pehle 🔐 Admin se login karo.'); return; } switchTab('ai'); }
 function askAI(q){ var inp=document.getElementById('aiInput'); if(inp) inp.value=q; sendAI(); }
 function clearAI(){ document.getElementById('aiMsgs').innerHTML=''; try{localStorage.removeItem('tilemart_ai_chat')}catch(e){} }
 function aiAddMsg(text,who){
   var box=document.getElementById('aiMsgs'); if(!box) return;
   var d=document.createElement('div'); d.className='ai-msg '+(who==='user'?'ai-user':'ai-bot');
-  // code block ko alag style do
   var esc=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   var codes=[]; var m2; var re2=/```([\s\S]*?)```/g; while((m2=re2.exec(text))!==null){ codes.push(m2[1]); }
   if(codes.length){ window.__lastAICode=codes[codes.length-1]; }
@@ -1830,27 +1804,7 @@ function aiAddMsg(text,who){
   box.appendChild(d); box.scrollTop=box.scrollHeight;
   try{ var h=JSON.parse(localStorage.getItem('tilemart_ai_chat')||'[]'); h.push({who:who,text:text}); localStorage.setItem('tilemart_ai_chat',JSON.stringify(h.slice(-30))); }catch(e){}
 }
-function aiOfflineAnswer(q,task){
-  var s=q.toLowerCase();
-  if(s.includes('tile')||s.includes('formula')||s.includes('hisaab')||task==='tile'){
-    return "🧮 TILE EXACT FORMULA (is app wala, paisa ghalat nahi hoga):\n\n```js\n// 1 tile = kitna sqm?\nvar perTileSqm = boxPackingSqm / tilesPerBox;\n// Example: 1.44 / 4 = 0.36 sqm\n\n// Total tiles (area / per tile) - .5 up round\nvar tilesNeeded = Math.ceil((totalSqFt / 10.7639 / perTileSqm) - 0.5 + 0.5);\n// Simple: Math.round() use karo, .5 up ke liye:\nfunction roundHalfUp(n){ return Math.floor(n + 0.5); }\n\n// Total cost SIRF lagi hui tiles ka - poora box nahi\nvar totalCost = roundHalfUp(tilesNeeded * perTileSqm * ratePerSqm * 100) / 100;\n// Example: 11 tiles x 0.36 sqm x 710 Rs = 2811.6 Rs ✅\n\n// Wastage\nvar withWastage = Math.ceil(tilesNeeded * (1 + wastagePercent/100));\n```\n\nRule: Total hamesha EXACT lagi hui tiles ka dikhao, extra box mat gino. Rate change ho to total dobara calc karo.";
-  }
-  if(s.includes('hang')||s.includes('slow')||task==='fix'){
-    return "🐢 HANG FIX - Heavy library mat lagao:\n\n1. html2canvas / jspdf / bari library <script> se hata do.\n2. Print ke liye window.print() use karo.\n3. Bara loop mat chalao - detectTiles jese function me limit lagao:\n```js\n// Ghalat: poora canvas har bar scan karna\n// Sahi: sirf zaroori hisa scan karo, max 2000 pixels\nfor(let i=0;i<pixels.length && i<2000;i++){ /* ... */ }\n```\n4. oninput me seedha calc() mat chalao, debounce lagao:\n```js\nlet t; function onInput(){ clearTimeout(t); t=setTimeout(calc, 150); }\n```\n5. localStorage save har keystroke par nahi, 500ms baad karo.";
-  }
-  if(s.includes('responsive')||s.includes('mobile')||s.includes('desktop')||task==='design'){
-    return "📱 MOBILE + DESKTOP RESPONSIVE CSS:\n\n```css\n/* Mobile pehle (default) */\nbody{ max-width:100%; padding:8px; }\n.row{ flex-wrap:wrap; }\n\n/* Tablet */\n@media(min-width:721px){ body{ max-width:860px; padding:16px; } }\n\n/* Desktop */\n@media(min-width:1024px){\n  body{ max-width:1180px; padding:20px 24px; }\n  #tab-tiles.active{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }\n}\n```\n\nMobile me .row wrap hona chahiye warna input bahar nikal jayega. Desktop me 2-column grid se jagah achi lagti hai.";
-  }
-  if(s.includes('tab')||s.includes('naya')||s.includes('add')){
-    return "➕ NAYA TAB ADD KARNE KA SAFE TAREEKA:\n\n```html\n<!-- Navbar me button -->\n<button class=\"tab-btn\" onclick=\"switchTab('naya')\">Naya Tab</button>\n<!-- Content -->\n<div id=\"tab-naya\" class=\"tab-content\">\n  <div class=\"card\"><h2>Naya Tab</h2></div>\n</div>\n```\n```js\n// switchTab me sirf ye add karo, purana code mat chhero:\nif(t==='naya'){ document.getElementById('tab-naya').classList.add('active'); return; }\n```\n\n⚠️ Purani function ka naam same mat rakho, warna duplicate function se app ruk jayegi. Pehle Ctrl+F se naam check karo.";
-  }
-  if(s.includes('admin')||s.includes('login')||s.includes('hide')||s.includes('chup')){
-    return "🔐 ADMIN-ONLY TAB CHUPANE KA TAREEKA (yehi AI Chat me use hua hai):\n\n```js\n// Button pehle se hidden rakho: style=\"display:none\"\n// Admin login ke baad hi dikhao:\nfunction setAdminState(){\n  const u = FB_AUTH && FB_AUTH.currentUser;\n  window.__isAdmin = !!u;\n  document.getElementById('aiTabBtn').style.display = u ? '' : 'none';\n}\n// switchTab me guard:\nif(t==='ai' && !window.__isAdmin){ alert('Sirf Admin'); return; }\n```\n\nCustomer ko tab kabhi dikhega hi nahi, kyunki display:none hai jab tak Admin login na ho.";
-  }
-  return "✅ Samajh gaya: \""+q+"\"\n\nTum is app ke liye pooch rahe ho. Best tareeka:\n\n1. **Purana code mat chhero** - sirf naya function add karo, purani function ka naam dobara mat rakho.\n2. **Heavy library mat lagao** - hang ho jayegi. Plain JS + CSS hi kaafi hai.\n3. **Mobile pehle test karo** - .row wrap hona chahiye, input 16px se chota nahi.\n4. **Formula me** - total sirf lagi hui tiles ka, .5 round up.\n\nAgar tum chaaho to aise likho:\n- \"Iska pura HTML code do\"\n- \"Iska CSS do, mobile + desktop\"\n- \"Iska JS function do, purana disturb na ho\"\n\nAur Online mode on ho to me poora code likh kar de dunga. Neeche Mode me 'Online' select karo aur dobara bhejo.";
-}
-/* ============ 📎 AI CHAT FILES - Meta AI jesa attach ============ */
-window.__aiFiles=[];
+/* ---- File attach ---- */
 function handleAIFileSelect(input){
   var files=input.files||[];
   for(var i=0;i<files.length;i++){ readOneAIFile(files[i]); }
@@ -1859,14 +1813,13 @@ function handleAIFileSelect(input){
 function readOneAIFile(f){
   var item={name:f.name, type:f.type||'', size:f.size, text:'', dataUrl:''};
   window.__aiFiles.push(item);
-  var idx=window.__aiFiles.length-1;
   if(f.type.indexOf('image/')===0){
     var r=new FileReader(); r.onload=function(e){ item.dataUrl=e.target.result; renderAIFileChips(); aiAddMsg('📷 Photo attach ki: '+f.name+' — ab likho is photo me kya change karna hai.','bot'); }; r.readAsDataURL(f);
   } else if(f.name.match(/\.(html|htm|txt|js|css|json|md)$/i)){
     var r2=new FileReader(); r2.onload=function(e){ item.text=String(e.target.result||'').slice(0,12000); renderAIFileChips(); aiAddMsg('📄 File parh li: '+f.name+' ('+item.text.length+' chars). Ab likho is me kya change karna hai.','bot'); }; r2.readAsText(f);
   } else if(f.type==='application/pdf' || f.name.match(/\.pdf$/i)){
-    item.text='[PDF file: '+f.name+' - is browser me PDF ka text auto nahi parha gaya, PDF ka naam + masla likh do]';
-    renderAIFileChips(); aiAddMsg('📄 PDF attach ho gayi: '+f.name+'. PDF ka masla likh do, jese "is PDF jesa design banao".','bot');
+    item.text='[PDF file: '+f.name+' - PDF ka text auto nahi parha gaya, masla likh do]';
+    renderAIFileChips(); aiAddMsg('📄 PDF attach ho gayi: '+f.name+'. PDF ka masla likh do.','bot');
   } else {
     item.text='[File: '+f.name+' type:'+f.type+']';
     renderAIFileChips(); aiAddMsg('📎 File attach ho gayi: '+f.name,'bot');
@@ -1884,12 +1837,12 @@ function removeAIFile(i){ window.__aiFiles.splice(i,1); renderAIFileChips(); }
 function aiFilesSummary(){
   if(!window.__aiFiles.length) return '';
   return window.__aiFiles.map(function(f){
-    if(f.dataUrl) return '\n[ATTACHED PHOTO: '+f.name+' — user ne photo/screenshot di hai. Is photo ko dekh kar jawab do, is photo jesa design / is photo wali tile / is photo wala masla samjho. Photo ka code nahi diya ja sakta, isliye photo ki tafseel se HTML/CSS banao.]';
+    if(f.dataUrl) return '\n[ATTACHED PHOTO: '+f.name+' — user ne photo/screenshot di hai. Is photo jesa design / is photo wala masla samjho.]';
     if(f.text) return '\n[ATTACHED FILE: '+f.name+' — CONTENT START]\n'+f.text+'\n[CONTENT END]';
     return '\n[ATTACHED FILE: '+f.name+']';
   }).join('\n');
 }
-/* ============ ✅ LIVE APPLY + ⬇️ FULL FILE DOWNLOAD ============ */
+/* ---- Live Apply + Download ---- */
 function applyAICode(){
   if(!window.__isAdmin){ alert('Sirf Admin hi Apply kar sakta hai.'); return; }
   var code=(window.__lastAICode||'').trim();
@@ -1937,18 +1890,32 @@ function downloadLiveApp(){
     alert('⬇️ Download ho gayi!\nAb is nayi index.html ko wahi upload kar do (Netlify / GitHub / Hosting).\nPhir ye change PERMANENT live ho jayega.');
   }catch(e){ alert('Download me error: '+e.message); }
 }
-function toggleAIChat(){ if(!window.__isAdmin){ alert('AI Chat sirf Admin ke liye hai.'); return; } switchTab('ai'); }
+/* ---- Offline answers ---- */
+function aiOfflineAnswer(q,task){
+  var s=q.toLowerCase();
+  if(s.includes('tile')||s.includes('formula')||s.includes('hisaab')||task==='tile'){
+    return "🧮 TILE EXACT FORMULA:\n\n```js\nvar perTileSqm = boxPackingSqm / tilesPerBox;\nfunction roundHalfUp(n){ return Math.floor(n + 0.5); }\nvar totalCost = roundHalfUp(tilesNeeded * perTileSqm * ratePerSqm * 100) / 100;\n// Example: 11 tiles x 0.36 sqm x 710 Rs = 2811.6 Rs\n```\n\nRule: Total sirf lagi hui tiles ka, extra box mat gino.";
+  }
+  if(s.includes('hang')||s.includes('slow')||task==='fix'){
+    return "🐢 HANG FIX:\n1. Heavy library mat lagao.\n2. window.print() use karo.\n3. Bara loop mat chalao.\n```js\nlet t; function onInput(){ clearTimeout(t); t=setTimeout(calc, 150); }\n```";
+  }
+  if(s.includes('responsive')||s.includes('mobile')||s.includes('desktop')||task==='design'){
+    return "📱 RESPONSIVE CSS:\n\n```css\nbody{ max-width:100%; padding:8px; }\n@media(min-width:1024px){ body{ max-width:1180px; } }\n```";
+  }
+  if(s.includes('tab')||s.includes('naya')||s.includes('add')){
+    return "➕ NAYA TAB:\n\n```html\n<button class=\"tab-btn\" onclick=\"switchTab('naya')\">Naya Tab</button>\n<div id=\"tab-naya\" class=\"tab-content\"><div class=\"card\"><h2>Naya Tab</h2></div></div>\n```";
+  }
+  return "✅ Samajh gaya: \""+q+"\"\n\n1. Purana code mat chhero - sirf naya function add karo.\n2. Heavy library mat lagao.\n3. Formula me total sirf lagi hui tiles ka, .5 round up.\n\nAise likho: \"Iska pura HTML code do\" / \"Iska CSS do\" / \"Iska JS function do\".";
+}
 async function sendAI(){
-  if(!window.__isAdmin){ alert('AI Chat sirf Admin ke liye hai. Pehle Admin login karo.'); return; }
+  if(!window.__isAdmin){ alert('AI Chat sirf Admin ke liye hai. Pehle 🔐 Admin se login karo.'); return; }
   var inp=document.getElementById('aiInput'); var q=(inp.value||'').trim();
   var filesInfo=aiFilesSummary();
   if(!q && !window.__aiFiles.length) return;
-  if(!q) q='Is attach ki hui file ko dekho aur is me kya karna hai wo batao / iska code do.';
+  if(!q) q='Is attach ki hui file ko dekho aur iska code do.';
   var task=document.getElementById('aiTask').value; var mode=document.getElementById('aiMode').value;
-  // User msg me file ke naam bhi dikhao, Meta AI jesa
   var showQ=q + (window.__aiFiles.length ? '\n📎 Attached: '+window.__aiFiles.map(function(f){return f.name}).join(', ') : '');
   aiAddMsg(showQ,'user');
-  // Attached photos ko chat me thumbnail ki tarah bhi dikhao
   window.__aiFiles.forEach(function(f){ if(f.dataUrl){ var box=document.getElementById('aiMsgs'); var im=document.createElement('img'); im.src=f.dataUrl; im.style.cssText='max-width:220px;border-radius:10px;margin-bottom:8px;margin-left:auto;display:block'; box.appendChild(im); } });
   inp.value='';
   var st=document.getElementById('aiStatus'); if(st) st.textContent='Status: Soch raha hun...';
@@ -1958,7 +1925,7 @@ async function sendAI(){
     return;
   }
   try{
-    var prompt = "Tum Tile Mart Multan ke Tile Business Calculator app ke expert coding assistant ho. Roman Urdu + English me jawab do, short + direct. Heavy library mat suggest karna. User ka sawal ("+task+" task): "+qFull+" . Agar code de rahe ho to pura runnable code do, ek hi ``` code block me do taake Apply button se live lag sake. Purana code disturb na ho. Tile formula me total sirf lagi hui tiles ka, .5 round up. Agar user ne photo attach ki hai to us photo ko samajh kar us jesa design/code banao.";
+    var prompt = "Tum Tile Mart Multan ke Tile Business Calculator app ke expert coding assistant ho. Roman Urdu + English me jawab do, short + direct. Heavy library mat suggest karna. User ka sawal ("+task+" task): "+qFull+" . Agar code de rahe ho to pura runnable code do, ek hi ``` code block me do taake Apply button se live lag sake. Purana code disturb na ho. Tile formula me total sirf lagi hui tiles ka, .5 round up.";
     var res = await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt), {headers:{'Accept':'text/plain'}});
     if(!res.ok) throw new Error('online fail');
     var ans = await res.text();
@@ -1970,7 +1937,6 @@ async function sendAI(){
   }
   window.__aiFiles=[]; renderAIFileChips();
 }
-// Purani chat wapas lao
 try{ var oldH=JSON.parse(localStorage.getItem('tilemart_ai_chat')||'[]'); oldH.forEach(function(m){ var box=document.getElementById('aiMsgs'); if(box){ var d=document.createElement('div'); d.className='ai-msg '+(m.who==='user'?'ai-user':'ai-bot'); d.textContent=m.text; box.appendChild(d); } }); }catch(e){}
 </script>
 </body>
