@@ -21,6 +21,26 @@ table{max-width:100%;display:block;overflow-x:auto}
 canvas{max-width:100%;height:auto;display:block}
 img{max-width:100%;height:auto}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:12px;width:100%;max-width:680px;margin:auto}
+/* Responsive Mobile/Tablet/Desktop */
+@media(min-width:721px) and (max-width:1023px){body{max-width:860px;padding:16px}}
+@media(min-width:1024px){body{max-width:1180px;padding:20px 24px} h1{font-size:26px} .navbar{position:sticky;top:8px;z-index:50} #tab-tiles.active,#tab-wash.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} #tab-tiles.active .card,#tab-wash.active .card{margin-bottom:0} #tab-kitchen.active .kd-zoom{max-height:640px}}
+@media(max-width:480px){.row{flex-wrap:wrap}.row>div{flex-basis:45%} input,select{font-size:16px} button{padding:12px 10px} .navbar{overflow-x:auto;flex-wrap:nowrap} .navbar .tab-btn{flex:0 0 auto;white-space:nowrap}}
+/* Meta-AI jesa Chat Board */
+.ai-msg{padding:10px 12px;border-radius:14px;margin-bottom:8px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-width:92%}
+.ai-user{background:var(--ac);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.ai-bot{background:var(--bg);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.ai-code{background:#111;color:#e8e8e8;border-radius:8px;padding:10px;overflow-x:auto;font-family:monospace;font-size:12.5px;white-space:pre-wrap;margin:8px 0}
+.ai-chip{padding:6px 10px;border:1px solid var(--bd);border-radius:20px;background:transparent;color:var(--tx);font-size:12px;cursor:pointer}
+.ai-board{display:flex;flex-direction:column;gap:8px}
+#aiMsgs{display:flex;flex-direction:column;max-height:460px;overflow-y:auto;padding:6px;background:var(--bg);border:1px solid var(--bd);border-radius:12px}
+.ai-inputbar{display:flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:24px;padding:6px 6px 6px 12px}
+.ai-inputbar input{border:0;background:transparent;outline:none;padding:8px 0}
+.ai-attach{width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--bd);color:var(--tx);font-size:18px;cursor:pointer;flex:0 0 auto}
+.ai-send{border-radius:50%;width:40px;height:40px;padding:0;flex:0 0 auto}
+.ai-filechip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 8px;font-size:12px;max-width:220px}
+.ai-filechip img{width:32px;height:32px;object-fit:cover;border-radius:6px}
+.ai-filechip button{background:none;color:#e11d48;border:0;padding:0 2px;font-size:14px}
+
 /* --- Responsive: Mobile / Tablet / Desktop --- */
 @media(min-width:721px) and (max-width:1023px){body{max-width:860px;padding:16px}}
 @media(min-width:1024px){body{max-width:1180px;padding:20px 24px} h1{font-size:26px} .navbar{position:sticky;top:8px;z-index:50} #tab-tiles.active,#tab-wash.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} #tab-tiles.active .card,#tab-wash.active .card{margin-bottom:0} #tab-kitchen.active .kd-zoom{max-height:640px}}
@@ -65,35 +85,46 @@ button.bond{background:var(--ac2)}
 </style>
 </head>
 <body>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><h1 id="appTitle" style="margin:6px 0 12px">🧱 Tile Business Calculator</h1><button onclick="freshStart(true)" style="white-space:nowrap;background:#b4501e;color:#fff">🔄 Naya Hisaab</button><button id="settingBtn" onclick="openSettings()" style="white-space:nowrap;display:none">⚙️ Setting</button><button id="aiBtn" onclick="toggleAIChat()" style="white-space:nowrap;background:#7c3aed;color:#fff;display:none">🤖 AI Chat</button><button id="adminBtn" onclick="openAdmin()" style="white-space:nowrap;background:#1d1d1b;color:#fff;display:none">🔐 Admin</button><span id="adminState" style="font-size:11px;color:var(--mu)"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between"><h1 id="appTitle" style="margin:6px 0 12px">🧱 Tile Business Calculator</h1><button onclick="freshStart(true)" style="white-space:nowrap;background:#b4501e;color:#fff">🔄 Naya Hisaab</button><button id="settingBtn" onclick="openSettings()" style="white-space:nowrap;display:none">⚙️ Setting</button><button id="aiBtn" onclick="toggleAIChat()" style="white-space:nowrap;background:#7c3aed;color:#fff;display:none">🤖 AI Chat</button><button id="aiBtn" onclick="toggleAIChat()" style="white-space:nowrap;background:#7c3aed;color:#fff;display:none">🤖 AI Chat</button><button id="adminBtn" onclick="openAdmin()" style="white-space:nowrap;background:#1d1d1b;color:#fff;display:none">🔐 Admin</button><span id="adminState" style="font-size:11px;color:var(--mu)"></span></div>
 
 <div class="navbar">
 <button class="tab-btn active" onclick="switchTab('tiles')">Tiles Calculator</button>
 <button class="tab-btn" onclick="switchTab('bond')">Bond Calculator</button>
 <button class="tab-btn" onclick="switchTab('wash')">🚿 Washroom</button>
-<button id="kBtn" class="tab-btn" onclick="KT.show()">🍳 Kitchen</button><button id="aiTabBtn" class="tab-btn" onclick="switchTab('ai')" style="display:none">🤖 AI Chat</button>
+<button id="kBtn" class="tab-btn" onclick="KT.show()">🍳 Kitchen</button><button id="aiTabBtn" class="tab-btn" onclick="switchTab('ai')" style="display:none">🤖 AI Chat</button><button id="aiTabBtn" class="tab-btn" onclick="switchTab('ai')" style="display:none">🤖 AI Chat</button>
 </div>
 
 
-<!-- AI CHAT TAB - SIRF ADMIN KO DIKHY GA, CUSTOMER KO NAHI -->
+<!-- AI CHAT TAB - SIRF ADMIN, META AI JESA BOARD + HAR FILE SUPPORT -->
 <div id="tab-ai" class="tab-content">
 <div class="card">
-<h2>🤖 Admin AI Chat — Website / App Coding Helper</h2>
-<div class="note">Offline: bina internet ke bhi kaam karega (built-in Tile + Coding helper). Online: internet ho to free AI se zyada detailed jawab lega. Koi API key nahi chahiye. Ye tab sirf Admin login par dikhta hai.</div>
+<h2>🤖 Admin AI Chat — Meta AI jesa Board</h2>
+<div class="note">Isi chat me <b>har file</b> attach kar sakte ho — jese mujhe karte ho: <b>Photo / Screenshot, index.html, .txt, .js, .css, .json, PDF</b>. Offline me bhi chalega, Online me zyada detailed jawab dega. Koi API key nahi. Sirf Admin ko dikhega.</div>
 <div class="row" style="margin-top:10px"><div><label>Mode</label><select id="aiMode"><option value="auto">Auto (Online ho to Online, warna Offline)</option><option value="offline">Offline hi rakho</option><option value="online">Online hi try karo</option></select></div>
 <div><label>Kaam kis cheez ka hai?</label><select id="aiTask"><option value="code">Website / App Coding</option><option value="tile">Tile Formula / Hisaab</option><option value="fix">Bug Fix / Error</option><option value="design">Design / UI</option></select></div></div>
-<div id="aiMsgs" style="max-height:420px;overflow-y:auto;margin:10px 0"></div>
-<div class="row"><div style="flex:1"><input id="aiInput" placeholder="Yahan likho... jese: kitchen tab me per-position tile lagane ka code do" onkeydown="if(event.key==='Enter')sendAI()"></div><div style="flex:0 0 auto"><button onclick="sendAI()">Bhejo ➤</button></div></div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+
+<div class="ai-board" style="margin-top:10px">
+<div id="aiMsgs"></div>
+<div id="aiFileChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+<div class="ai-inputbar">
+<button class="ai-attach" title="File attach karo" onclick="document.getElementById('aiFileInput').click()">＋</button>
+<input id="aiInput" placeholder="Yahan likho... ya file attach karke poocho" onkeydown="if(event.key==='Enter')sendAI()" style="flex:1">
+<button class="ai-send" onclick="sendAI()">➤</button>
+</div>
+<input type="file" id="aiFileInput" multiple accept="image/*,.html,.htm,.txt,.js,.css,.json,.pdf,.md" style="display:none" onchange="handleAIFileSelect(this)">
+<div class="note">📎 <b>+</b> dabao → Photo, Screenshot, index.html, txt, js, css, json ya PDF select karo → phir likho "is file me ye change karo" → Bhejo.</div>
+</div>
+
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
 <button class="ai-chip" onclick="askAI('Is app me naya tab add karne ka pura HTML code do, purana code disturb na ho')">➕ Naya Tab</button>
 <button class="ai-chip" onclick="askAI('Tile ka exact formula do: box packing sqm / box me tiles = 1 tile sqm, phir tiles * rate = total, .5 round up')">🧮 Tile Formula</button>
 <button class="ai-chip" onclick="askAI('Meri app hang ho rahi hai, lightweight fix batao, heavy library mat lagana')">🐢 Hang Fix</button>
 <button class="ai-chip" onclick="askAI('Mobile + Desktop dono par responsive banane ka CSS do')">📱 Responsive CSS</button>
 <button class="ai-chip" onclick="clearAI()">🗑 Clear Chat</button>
 <button class="ai-chip" onclick="restoreAIBackup()" style="border-color:#e11d48;color:#e11d48">↩️ Last Change Wapas Lo</button>
-<button class="ai-chip" onclick="downloadLiveApp()" style="border-color:#16a34a;color:#16a34a;font-weight:700">⬇️ Live App ki Full File Download Karo (Permanent)</button>
-<div class="note" style="margin-top:6px">✅ <b>Live:</b> AI ka code <b>Apply</b> dabate hi isi app me lag jayega.<br>⬇️ <b>Permanent:</b> Pasand aaye to <b>Live App ki Full File Download</b> dabao — usi change wali poori <b>index.html</b> mil jayegi, usy upload kar do, hamesha live rahegi.<br>↩️ Kharab lage to <b>Last Change Wapas Lo</b> dabao.</div>
+<button class="ai-chip" onclick="downloadLiveApp()" style="border-color:#16a34a;color:#16a34a;font-weight:700">⬇️ Live App ki Full File Download (Permanent)</button>
 </div>
+<div class="note">✅ <b>Live:</b> Code ke neeche <b>✅ Is Code ko App me Lagao</b> dabao — usi waqt live lagega. ⬇️ <b>Permanent:</b> Phir <b>Full File Download</b> karke upload kar do.</div>
 <div class="note" id="aiStatus">Status: Offline helper ready ✅</div>
 </div>
 </div>
@@ -986,6 +1017,10 @@ function setAdminState(){
     const el=document.getElementById("adminState");if(el)el.textContent=u?("✅ Admin: "+u.email):"";
     const b=document.getElementById("adminBtn");if(b)b.textContent=u?"🔓 Admin (Logout)":"🔐 Admin";
     window.__isAdmin=!!u;
+    var abtn=document.getElementById("aiBtn"); if(abtn) abtn.style.display=u?"":"none";
+    var atab=document.getElementById("aiTabBtn"); if(atab) atab.style.display=u?"":"none";
+    if(!u){ var tc2=document.getElementById("tab-ai"); if(tc2&&tc2.classList.contains("active")){ tc2.classList.remove("active"); var tt2=document.getElementById("tab-tiles"); if(tt2)tt2.classList.add("active"); } }
+    window.__isAdmin=!!u;
     const abtn=document.getElementById("aiBtn"); if(abtn) abtn.style.display=u?"":"none";
     const atab=document.getElementById("aiTabBtn"); if(atab) atab.style.display=u?"":"none";
     if(!u){ const tc=document.getElementById("tab-ai"); if(tc&&tc.classList.contains("active")){ tc.classList.remove("active"); var tt=document.getElementById("tab-tiles"); if(tt)tt.classList.add("active"); } }
@@ -1814,84 +1849,127 @@ function aiOfflineAnswer(q,task){
   }
   return "✅ Samajh gaya: \""+q+"\"\n\nTum is app ke liye pooch rahe ho. Best tareeka:\n\n1. **Purana code mat chhero** - sirf naya function add karo, purani function ka naam dobara mat rakho.\n2. **Heavy library mat lagao** - hang ho jayegi. Plain JS + CSS hi kaafi hai.\n3. **Mobile pehle test karo** - .row wrap hona chahiye, input 16px se chota nahi.\n4. **Formula me** - total sirf lagi hui tiles ka, .5 round up.\n\nAgar tum chaaho to aise likho:\n- \"Iska pura HTML code do\"\n- \"Iska CSS do, mobile + desktop\"\n- \"Iska JS function do, purana disturb na ho\"\n\nAur Online mode on ho to me poora code likh kar de dunga. Neeche Mode me 'Online' select karo aur dobara bhejo.";
 }
+/* ============ 📎 AI CHAT FILES - Meta AI jesa attach ============ */
+window.__aiFiles=[];
+function handleAIFileSelect(input){
+  var files=input.files||[];
+  for(var i=0;i<files.length;i++){ readOneAIFile(files[i]); }
+  input.value='';
+}
+function readOneAIFile(f){
+  var item={name:f.name, type:f.type||'', size:f.size, text:'', dataUrl:''};
+  window.__aiFiles.push(item);
+  var idx=window.__aiFiles.length-1;
+  if(f.type.indexOf('image/')===0){
+    var r=new FileReader(); r.onload=function(e){ item.dataUrl=e.target.result; renderAIFileChips(); aiAddMsg('📷 Photo attach ki: '+f.name+' — ab likho is photo me kya change karna hai.','bot'); }; r.readAsDataURL(f);
+  } else if(f.name.match(/\.(html|htm|txt|js|css|json|md)$/i)){
+    var r2=new FileReader(); r2.onload=function(e){ item.text=String(e.target.result||'').slice(0,12000); renderAIFileChips(); aiAddMsg('📄 File parh li: '+f.name+' ('+item.text.length+' chars). Ab likho is me kya change karna hai.','bot'); }; r2.readAsText(f);
+  } else if(f.type==='application/pdf' || f.name.match(/\.pdf$/i)){
+    item.text='[PDF file: '+f.name+' - is browser me PDF ka text auto nahi parha gaya, PDF ka naam + masla likh do]';
+    renderAIFileChips(); aiAddMsg('📄 PDF attach ho gayi: '+f.name+'. PDF ka masla likh do, jese "is PDF jesa design banao".','bot');
+  } else {
+    item.text='[File: '+f.name+' type:'+f.type+']';
+    renderAIFileChips(); aiAddMsg('📎 File attach ho gayi: '+f.name,'bot');
+  }
+  renderAIFileChips();
+}
+function renderAIFileChips(){
+  var box=document.getElementById('aiFileChips'); if(!box) return;
+  box.innerHTML=window.__aiFiles.map(function(f,i){
+    var thumb=f.dataUrl?'<img src="'+f.dataUrl+'">':'<span>📄</span>';
+    return '<span class="ai-filechip">'+thumb+'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+f.name+'</span><button onclick="removeAIFile('+i+')">✕</button></span>';
+  }).join('');
+}
+function removeAIFile(i){ window.__aiFiles.splice(i,1); renderAIFileChips(); }
+function aiFilesSummary(){
+  if(!window.__aiFiles.length) return '';
+  return window.__aiFiles.map(function(f){
+    if(f.dataUrl) return '\n[ATTACHED PHOTO: '+f.name+' — user ne photo/screenshot di hai. Is photo ko dekh kar jawab do, is photo jesa design / is photo wali tile / is photo wala masla samjho. Photo ka code nahi diya ja sakta, isliye photo ki tafseel se HTML/CSS banao.]';
+    if(f.text) return '\n[ATTACHED FILE: '+f.name+' — CONTENT START]\n'+f.text+'\n[CONTENT END]';
+    return '\n[ATTACHED FILE: '+f.name+']';
+  }).join('\n');
+}
+/* ============ ✅ LIVE APPLY + ⬇️ FULL FILE DOWNLOAD ============ */
+function applyAICode(){
+  if(!window.__isAdmin){ alert('Sirf Admin hi Apply kar sakta hai.'); return; }
+  var code=(window.__lastAICode||'').trim();
+  if(!code){ alert('Pehle AI se code mangwao, phir Apply dabao.'); return; }
+  if(!confirm('Ye code isi waqt is app me LIVE lag jayega.\nPehle Backup le lun?')) return;
+  try{ localStorage.setItem('tilemart_ai_backup_html', document.documentElement.outerHTML); }catch(e){}
+  try{
+    var low=code.toLowerCase();
+    if(code.includes('{') && (low.includes('body{')||low.includes('.card')||low.includes('@media')||low.includes('padding')||low.includes('background')) && !low.includes('function ') && !low.includes('<div')){
+      var st=document.createElement('style'); st.setAttribute('data-ai-applied','1'); st.textContent=code; document.head.appendChild(st);
+      afterApplyLive('✅ CSS LIVE lag gaya! Abhi isi screen par nazar aayega.'); return;
+    }
+    if(code.includes('<div')||code.includes('<button')||code.includes('<input')){
+      var where=prompt('Ye HTML kahan lagau?\n1 = Tiles tab ke end me\n2 = Page ke end me (neeche)','1');
+      if(where==='1'){ var tt=document.getElementById('tab-tiles'); if(tt){ var w=document.createElement('div'); w.setAttribute('data-ai-applied','1'); w.innerHTML=code; tt.appendChild(w); } }
+      else if(where==='2'){ var w2=document.createElement('div'); w2.setAttribute('data-ai-applied','1'); w2.innerHTML=code; document.body.appendChild(w2); }
+      else return;
+      afterApplyLive('✅ HTML LIVE lag gaya! Abhi nazar aayega.'); return;
+    }
+    var sc=document.createElement('script'); sc.setAttribute('data-ai-applied','1'); sc.textContent=code; document.body.appendChild(sc);
+    afterApplyLive('✅ JS Function LIVE lag gaya! Ab wo isi waqt kaam karega.');
+  }catch(e){ alert('❌ Error: '+e.message); }
+}
+function afterApplyLive(msg){
+  if(confirm(msg+'\n\nAb is LIVE wali app ki FULL FILE download kar lun?\n(Download karke upload karoge to PERMANENT ho jayega)')){ downloadLiveApp(); }
+  else { alert('Theek hai, jab chaaho ⬇️ Full File Download dabao.'); }
+}
+function restoreAIBackup(){
+  var els=document.querySelectorAll('[data-ai-applied="1"]');
+  if(els.length){ els.forEach(function(el){ el.remove(); }); alert('↩️ AI wala code hata diya. App wapas pehle jaisi hai.'); return; }
+  alert('Koi AI wala code laga hua nahi mila.');
+}
+function downloadLiveApp(){
+  if(!window.__isAdmin){ alert('Download sirf Admin ke liye hai.'); return; }
+  try{
+    var clone=document.documentElement.cloneNode(true);
+    var msgs=clone.querySelector('#aiMsgs'); if(msgs) msgs.innerHTML='';
+    var chips=clone.querySelector('#aiFileChips'); if(chips) chips.innerHTML='';
+    var inp=clone.querySelector('#aiInput'); if(inp) inp.value='';
+    var html='<!DOCTYPE html>\n'+clone.outerHTML;
+    var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download='index.html'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },2000);
+    alert('⬇️ Download ho gayi!\nAb is nayi index.html ko wahi upload kar do (Netlify / GitHub / Hosting).\nPhir ye change PERMANENT live ho jayega.');
+  }catch(e){ alert('Download me error: '+e.message); }
+}
+function toggleAIChat(){ if(!window.__isAdmin){ alert('AI Chat sirf Admin ke liye hai.'); return; } switchTab('ai'); }
 async function sendAI(){
   if(!window.__isAdmin){ alert('AI Chat sirf Admin ke liye hai. Pehle Admin login karo.'); return; }
-  var inp=document.getElementById('aiInput'); var q=(inp.value||'').trim(); if(!q) return;
+  var inp=document.getElementById('aiInput'); var q=(inp.value||'').trim();
+  var filesInfo=aiFilesSummary();
+  if(!q && !window.__aiFiles.length) return;
+  if(!q) q='Is attach ki hui file ko dekho aur is me kya karna hai wo batao / iska code do.';
   var task=document.getElementById('aiTask').value; var mode=document.getElementById('aiMode').value;
-  aiAddMsg(q,'user'); inp.value='';
+  // User msg me file ke naam bhi dikhao, Meta AI jesa
+  var showQ=q + (window.__aiFiles.length ? '\n📎 Attached: '+window.__aiFiles.map(function(f){return f.name}).join(', ') : '');
+  aiAddMsg(showQ,'user');
+  // Attached photos ko chat me thumbnail ki tarah bhi dikhao
+  window.__aiFiles.forEach(function(f){ if(f.dataUrl){ var box=document.getElementById('aiMsgs'); var im=document.createElement('img'); im.src=f.dataUrl; im.style.cssText='max-width:220px;border-radius:10px;margin-bottom:8px;margin-left:auto;display:block'; box.appendChild(im); } });
+  inp.value='';
   var st=document.getElementById('aiStatus'); if(st) st.textContent='Status: Soch raha hun...';
-  // Offline mode ya no internet -> offline answer
+  var qFull=q+filesInfo;
   if(mode==='offline' || !navigator.onLine){
-    setTimeout(function(){ aiAddMsg(aiOfflineAnswer(q,task),'bot'); if(st) st.textContent='Status: Offline helper ✅ (bina internet)'; }, 250);
+    setTimeout(function(){ aiAddMsg(aiOfflineAnswer(qFull,task),'bot'); if(st) st.textContent='Status: Offline helper ✅'; window.__aiFiles=[]; renderAIFileChips(); }, 250);
     return;
   }
-  // Online: Free AI (Pollinations, no key) -> fail ho to offline fallback
   try{
-    var prompt = "Tum Tile Mart Multan ke Tile Business Calculator app ke expert coding assistant ho. Roman Urdu + English me jawab do, short + direct. Heavy library mat suggest karna. User ka sawal ("+task+" task): "+q+" . Agar code de rahe ho to pura runnable code do, purana code disturb na ho iska khayal rakho. Tile formula me total sirf lagi hui tiles ka, .5 round up.";
+    var prompt = "Tum Tile Mart Multan ke Tile Business Calculator app ke expert coding assistant ho. Roman Urdu + English me jawab do, short + direct. Heavy library mat suggest karna. User ka sawal ("+task+" task): "+qFull+" . Agar code de rahe ho to pura runnable code do, ek hi ``` code block me do taake Apply button se live lag sake. Purana code disturb na ho. Tile formula me total sirf lagi hui tiles ka, .5 round up. Agar user ne photo attach ki hai to us photo ko samajh kar us jesa design/code banao.";
     var res = await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt), {headers:{'Accept':'text/plain'}});
     if(!res.ok) throw new Error('online fail');
     var ans = await res.text();
     if(!ans || ans.length<10) throw new Error('empty');
     aiAddMsg(ans.slice(0,6000),'bot'); if(st) st.textContent='Status: Online AI ✅ (Free, no key)';
   }catch(e){
-    aiAddMsg(aiOfflineAnswer(q,task)+"\n\n(Online AI nahi mila, isliye Offline helper se jawab diya hai. Internet check karke dobara bhejo.)",'bot');
+    aiAddMsg(aiOfflineAnswer(qFull,task)+"\n\n(Online AI nahi mila, Offline helper se jawab diya hai.)",'bot');
     if(st) st.textContent='Status: Offline fallback ✅';
   }
+  window.__aiFiles=[]; renderAIFileChips();
 }
-
-// ===== Auto-Apply + Live Download: AI ka code isi waqt live + full file download =====
-function applyAICode(){
-  if(!window.__isAdmin){ alert('Sirf Admin hi Apply kar sakta hai.'); return; }
-  var code=(window.__lastAICode||'').trim();
-  if(!code){ alert('Pehle AI se code mangwao, phir Apply dabao.'); return; }
-  if(!confirm('Ye code isi waqt is app me LIVE lag jayega.\n\nPehle Backup le lun? (Haan dabao to wapas lena aasan hoga)')) return;
-  try{ localStorage.setItem('tilemart_ai_backup_html', document.documentElement.outerHTML); }catch(e){}
-  try{
-    var low=code.toLowerCase();
-    if(code.includes('{') && (low.includes('body{')||low.includes('.card')||low.includes('@media')||low.includes('padding')||low.includes('background')) && !low.includes('function ') && !low.includes('<div')){
-      var st=document.createElement('style'); st.setAttribute('data-ai-applied','1'); st.textContent=code; document.head.appendChild(st);
-      afterApplyLive('✅ CSS LIVE lag gaya! Abhi isi screen par nazar aayega.');
-      return;
-    }
-    if(code.includes('<div')||code.includes('<button')||code.includes('<input')){
-      var where=prompt('Ye HTML kahan lagau?\n1 likho = Tiles tab ke end me\n2 likho = Page ke end me (neeche)','1');
-      if(where==='1'){ var tt=document.getElementById('tab-tiles'); if(tt){ var w=document.createElement('div'); w.setAttribute('data-ai-applied','1'); w.innerHTML=code; tt.appendChild(w); } }
-      else if(where==='2'){ var w2=document.createElement('div'); w2.setAttribute('data-ai-applied','1'); w2.innerHTML=code; document.body.appendChild(w2); }
-      else return;
-      afterApplyLive('✅ HTML LIVE lag gaya! Abhi nazar aayega.');
-      return;
-    }
-    var sc=document.createElement('script'); sc.setAttribute('data-ai-applied','1'); sc.textContent=code; document.body.appendChild(sc);
-    afterApplyLive('✅ JS Function LIVE lag gaya! Ab wo function isi waqt kaam karega.');
-  }catch(e){ alert('❌ Code lagate waqt error aaya: '+e.message); }
-}
-function afterApplyLive(msg){
-  // Apply ke baad turant Download ka option do - taake permanent ho sake
-  if(confirm(msg+'\n\nAb is LIVE wali app ki FULL FILE download kar lun?\n(Download karke upload karoge to ye change PERMANENT ho jayega)')){ downloadLiveApp(); }
-  else { alert('Theek hai, jab chaaho upar wala ⬇️ Live App ki Full File Download Karo button dabao.'); }
-}
-function restoreAIBackup(){
-  var els=document.querySelectorAll('[data-ai-applied="1"]');
-  if(els.length){ els.forEach(function(el){ el.remove(); }); alert('↩️ AI se lagaya hua code hata diya gaya. App wapas pehle jaisi hai.'); return; }
-  alert('Koi AI wala code abhi laga hua nahi mila.');
-}
-function downloadLiveApp(){
-  if(!window.__isAdmin){ alert('Download sirf Admin ke liye hai.'); return; }
-  try{
-    // Current LIVE DOM lo - isme AI se laga hua code bhi shamil hai
-    var clone=document.documentElement.cloneNode(true);
-    // AI chat ke andar ki purani chat messages download file me mat daalo - file saaf rahegi
-    var msgs=clone.querySelector('#aiMsgs'); if(msgs) msgs.innerHTML='';
-    var inp=clone.querySelector('#aiInput'); if(inp) inp.value='';
-    var html='<!DOCTYPE html>\n'+clone.outerHTML;
-    var blob=new Blob([html],{type:'text/html;charset=utf-8'});
-    var url=URL.createObjectURL(blob);
-    var a=document.createElement('a'); a.href=url; a.download='index.html'; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-    alert('⬇️ Download ho gayi!\\n\\nAb is nayi index.html ko wahi upload kar do jahan pehle wali thi (Netlify / GitHub / Hosting).\\nPhir ye change PERMANENT live ho jayega, refresh ke baad bhi rahega.');
-  }catch(e){ alert('Download me error: '+e.message); }
-}
-
 // Purani chat wapas lao
 try{ var oldH=JSON.parse(localStorage.getItem('tilemart_ai_chat')||'[]'); oldH.forEach(function(m){ var box=document.getElementById('aiMsgs'); if(box){ var d=document.createElement('div'); d.className='ai-msg '+(m.who==='user'?'ai-user':'ai-bot'); d.textContent=m.text; box.appendChild(d); } }); }catch(e){}
 </script>
