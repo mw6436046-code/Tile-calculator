@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Tile Calculator - Bond Calculator</title>
 <meta name="theme-color" content="#b4501e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tile Calc">
@@ -1936,6 +1939,7 @@ function kSaveSize(inp){var n=kParseSize(inp.value,''); if(!(n[0]>0))return; var
 function kFillSizes(id){var dl=document.getElementById(id+'List'); if(!dl)return; var base=(dl.dataset.base||'').split(','), a=[]; try{a=JSON.parse(localStorage.getItem('kSizes_'+id)||'[]')}catch(e){} var all=base.slice(); a.forEach(function(x){if(all.indexOf(x)<0)all.push(x)}); dl.innerHTML=all.map(function(x){return '<option value="'+x+'">'}).join('');}
 kFillSizes('k2Size'); kFillSizes('k2FloorSize');
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=40").catch(function(){});});}</script>
 </body>
 
 </html>
