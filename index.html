@@ -259,8 +259,7 @@ p,.note{overflow-wrap:anywhere;word-break:break-word}
 <h2 style="margin-top:14px">🖼️ Meri Saved Tiles — Ek Baar Upload, Baar Baar Use</h2>
 <div class="note">Jo bhi photo aap <b>ek baar</b> upload karenge, woh yahan <b>save</b> ho jayegi. Uske baad kisi bhi tile par click karein — wahan se <b>usi photo par click</b> karein, dobara <b>Choose File nahi</b> karna parega. Photo yahan se delete bhi kar sakte hain — delete ab <b>poori tarah</b> hota hai, wapas nahi aati.</div>
 <div id="k2Library" style="margin-top:8px"></div>
-<div class="row" style="flex-wrap:wrap;margin-top:10px;align-items:center"><span style="font-size:13px;font-weight:700">🔍 Kitchen Diagram Zoom:</span><button class="g" onclick="K2.zoom(1.25)">🔍+ Zoom In</button><button class="g" onclick="K2.zoom(0.8)">🔍− Zoom Out</button><button class="g" onclick="K2.zoom(1)">↺ Normal (100%)</button><span id="k2ZoomLabel" style="font-size:13px;font-weight:800;color:var(--ac)">100%</span></div>
-<div style="margin-top:10px"><canvas id="k2Canvas" width="1000" height="962" style="width:100%;height:auto;border:1px solid var(--bd);border-radius:10px;background:#f4f1ea"></canvas></div>
+<div style="margin-top:10px"><canvas id="k2Canvas" width="1000" height="962" style="width:100%;height:auto;border:1px solid var(--bd);border-radius:10px;background:#f4f1ea"></canvas></div><div class="note">Diagram pe <b>2 ungli</b> se zoom karein — <b>2 baar tap</b> karein to normal ho jayega.</div>
 <div class="row" style="flex-wrap:wrap;margin-top:8px"><button onclick="K2.save(true)">💾 Save Design</button><button class="g" onclick="K2.download()">⬇ Diagram PNG Download</button><button class="g" onclick="K2.reset()">Reset</button><span id="k2Info" class="note" style="margin:0"></span></div>
 <h2 style="margin-top:16px">🧾 Total Hisaab — Washroom Tab Jaisa (Custom Box)</h2>
 <div class="note">Har tile ka <b>apna rate</b> neeche likhein — <b>meter rate (Rs / sqm)</b>, <b>ek box mein kitni tiles</b>, <b>box packing (sqm)</b>. Sab boxes <b>khali</b> hain — apna rate khud likhein. Uper diagram mein jo tile jitni lagi hai, neeche uska hisaab <b>khud</b> aa jayega.</div>
@@ -1833,10 +1832,45 @@ function crop(key){const u2=S.photos[key]; if(!u2)return alert('Pehle '+key+' ki
 function download(){const cv=el('k2Canvas'); cv.toBlob(b=>{const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='kitchen-diagram.png'; a.click();});}
 function reset(){if(!confirm('Kitchen diagram reset karein?'))return; S={len:10,height:2,rows:['Light','Light'],photos:{},zoom:1,cells:null,cellPhotos:{},leftLen:8,leftH:2,leftCells:null,leftPhotos:{},rightLen:8,rightH:2,rightCells:null,rightPhotos:{},rightCab:'1',rightOn:'1',waste:5,rates:{},library:[],lastPhoto:'',_v:'light2'}; ['Light','Dark','Motif','White Marble','Custom','Floor'].forEach(k=>{S.rates[k]={...DEF_RATE};}); try{localStorage.removeItem('tilemart_k2')}catch(e){} el('k2Len').value=10; el('k2Height').value=2; el('k2CustomH').value=2; if(el('k2LeftLen'))el('k2LeftLen').value=8; if(el('k2LeftH'))el('k2LeftH').value=2; if(el('k2RightLen'))el('k2RightLen').value=8; if(el('k2RightH'))el('k2RightH').value=2; if(el('k2RightCab'))el('k2RightCab').value='1'; if(el('k2RightOn'))el('k2RightOn').value='1'; if(el('k2Waste'))el('k2Waste').value=5; syncSlabControls(); renderRows(); renderGrid(); renderLeftGrid(); renderRightGrid(); renderRates(); renderLibrary(); draw();}
 function init(){syncSlabControls();el('k2Len').value=S.len; el('k2Height').value=S.height; el('k2CustomH').value=S.height; if(el('k2LeftLen'))el('k2LeftLen').value=S.leftLen; if(el('k2LeftH'))el('k2LeftH').value=S.leftH; if(el('k2RightLen'))el('k2RightLen').value=S.rightLen; if(el('k2RightH'))el('k2RightH').value=S.rightH; if(el('k2RightCab'))el('k2RightCab').value=S.rightCab||'1'; if(el('k2RightOn'))el('k2RightOn').value=S.rightOn||'1'; if(el('k2Waste'))el('k2Waste').value=S.waste; renderRows(); renderGrid(); renderLeftGrid(); renderRightGrid(); renderRates(); renderLibrary(); draw(); el('k2Len').addEventListener('input',()=>{S.len=+el('k2Len').value||10; save(); draw();}); ['k2Size','k2Orient','k2Pat','k2Floor','k2Grout','k2Slab','k2FloorSize'].forEach(id=>{const e2=el(id); if(e2)e2.addEventListener('change',()=>{save(); draw();});});}
-return {init,draw,setSlab,setSlabColor,clearSlab,setH,setRow,preset,pick,crop,save,download,reset,openCell,openLeft,openRight,clearFloor,setRate,setTileSize,setFloorSize,setWaste,calcTotal,delLib,zoom(f){if(f==1)S.zoom=1; else S.zoom=Math.max(0.6,Math.min(2,S.zoom*f)); draw(); try{var zl=el('k2ZoomLabel'); if(zl)zl.textContent=Math.round(S.zoom*100)+'%';}catch(e){}}};
+return {init,draw,setSlab,setSlabColor,clearSlab,setH,setRow,preset,pick,crop,save,download,reset,openCell,openLeft,openRight,clearFloor,setRate,setTileSize,setFloorSize,setWaste,calcTotal,delLib,zoom(f){if(f==1)S.zoom=1; else S.zoom=Math.max(0.6,Math.min(2,S.zoom*f)); draw();}};
 })();
 try{ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',()=>{ try{K2.init();}catch(e){} }); } else { K2.init(); } }catch(e){}
-window.addEventListener('load',()=>{ try{K2.draw();}catch(e){} try{var zl=el('k2ZoomLabel'); if(zl)zl.textContent=Math.round((S.zoom||1)*100)+'%';}catch(e){} });
+window.addEventListener('load',()=>{ try{K2.draw();}catch(e){} });
+</script>
+<script>
+/* --- Kitchen Diagram: 2 ungli (pinch) se zoom, double-tap se normal — koi button nahi --- */
+(function(){
+  var cv=document.getElementById('k2Canvas');
+  if(!cv) return;
+  cv.style.touchAction='none';
+  var lastDist=0, lastTap=0, pinching=false, pinchEndedAt=0;
+  function d2(ts){var dx=ts[0].clientX-ts[1].clientX, dy=ts[0].clientY-ts[1].clientY; return Math.sqrt(dx*dx+dy*dy);}
+  cv.addEventListener('touchstart', function(e){
+    if(e.touches.length===2){ pinching=true; lastDist=d2(e.touches); e.preventDefault(); }
+  }, {passive:false});
+  cv.addEventListener('touchmove', function(e){
+    if(pinching && e.touches.length===2){
+      e.preventDefault();
+      var cur=d2(e.touches);
+      if(lastDist>0 && cur>0){
+        var f=cur/lastDist;
+        if(f!==1){ try{K2.zoom(f);}catch(err){} }
+      }
+      lastDist=cur;
+    }
+  }, {passive:false});
+  function onEnd(e){
+    if(pinching){ pinching=false; lastDist=0; pinchEndedAt=Date.now(); return; }
+    if(e.touches.length===0){
+      var now=Date.now();
+      if(now-pinchEndedAt<400){ lastTap=0; return; }
+      if(now-lastTap<350){ try{K2.zoom(1);}catch(err){} lastTap=0; }
+      else lastTap=now;
+    }
+  }
+  cv.addEventListener('touchend', onEnd);
+  cv.addEventListener('touchcancel', function(){ pinching=false; lastDist=0; pinchEndedAt=Date.now(); });
+})();
 </script>
 
 <script>
